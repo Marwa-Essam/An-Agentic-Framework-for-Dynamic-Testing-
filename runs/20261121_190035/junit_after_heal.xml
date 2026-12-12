@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="9" skipped="0" tests="14" time="30.432" timestamp="2026-11-21T19:03:11.009179+02:00" hostname="HPZBook-22"><testcase classname="test_01_create_a_new_train_order_and_verify_it_i" name="test_create_order_happy_path" time="2.221"><failure message="assert 404 == 201&#10; +  where 404 = &lt;Response [404 Not Found]&gt;.status_code">base_url = 'http://localhost:12031'
+auth_headers = {'Authorization': 'Token test-token'}
+
+    def test_create_order_happy_path(base_url, auth_headers):
+        url = f"{base_url}/api/v1/orderservice/order"
+        payload = {
+            "train_id": "123",
+            "passenger_name": "John Doe",
+            "seat_number": "12A"
+        }
+        response = httpx.post(url, json=payload, headers=auth_headers, timeout=2.0)
+&gt;       assert response.status_code == 201
+E       assert 404 == 201
+E        +  where 404 = &lt;Response [404 Not Found]&gt;.status_code
+
+generated_tests\test_01_create_a_new_train_order_and_verify_it_i.py:13: AssertionError</failure></testcase><testcase classname="test_01_create_a_new_train_order_and_verify_it_i" name="test_create_order_missing_auth" time="2.050" /><testcase classname="test_01_create_a_new_train_order_and_verify_it_i" name="test_list_orders_happy_path" time="2.081"><failure message="assert 404 == 200&#10; +  where 404 = &lt;Response [404 Not Found]&gt;.status_code">base_url = 'http://localhost:12031'
+auth_headers = {'Authorization': 'Token test-token'}
+
+    def test_list_orders_happy_path(base_url, auth_headers):
+        url = f"{base_url}/api/v1/orderservice/order"
+        response = httpx.get(url, headers=auth_headers, timeout=2.0)
+&gt;       assert response.status_code == 200
+E       assert 404 == 200
+E        +  where 404 = &lt;Response [404 Not Found]&gt;.status_code
+
+generated_tests\test_01_create_a_new_train_order_and_verify_it_i.py:35: AssertionError</failure></testcase><testcase classname="test_01_create_a_new_train_order_and_verify_it_i" name="test_list_orders_missing_auth" time="2.070" /><testcase classname="test_01_create_a_new_train_order_and_verify_it_i" name="test_get_order_by_id_happy_path" time="2.075"><failure message="assert 404 == 201&#10; +  where 404 = &lt;Response [404 Not Found]&gt;.status_code">base_url = 'http://localhost:12031'
+auth_headers = {'Authorization': 'Token test-token'}
+
+    def test_get_order_by_id_happy_path(base_url, auth_headers):
+        # First create an order to obtain a valid orderId
+        create_url = f"{base_url}/api/v1/orderservice/order"
+        payload = {
+            "train_id": "123",
+            "passenger_name": "Jane Smith",
+            "seat_number": "7B"
+        }
+        create_resp = httpx.post(create_url, json=payload, headers=auth_headers, timeout=2.0)
+&gt;       assert create_resp.status_code == 201
+E       assert 404 == 201
+E        +  where 404 = &lt;Response [404 Not Found]&gt;.status_code
+
+generated_tests\test_01_create_a_new_train_order_and_verify_it_i.py:55: AssertionError</failure></testcase><testcase classname="test_03_get_an_order_by_its_id" name="test_get_order_happy_path" time="2.057"><failure message="assert 404 == 200&#10; +  where 404 = &lt;Response [404 Not Found]&gt;.status_code">base_url = 'http://localhost:12031'
+auth_headers = {'Authorization': 'Token test-token'}
+
+    def test_get_order_happy_path(base_url, auth_headers):
+        order_id = "1"
+        url = f"{base_url}/api/v1/orderservice/order/{order_id}"
+        response = httpx.get(url, headers=auth_headers, timeout=2.0)
+&gt;       assert response.status_code == 200
+E       assert 404 == 200
+E        +  where 404 = &lt;Response [404 Not Found]&gt;.status_code
+
+generated_tests\test_03_get_an_order_by_its_id.py:10: AssertionError</failure></testcase><testcase classname="test_03_get_an_order_by_its_id" name="test_delete_order_happy_path" time="2.053"><failure message="assert 404 == 204&#10; +  where 404 = &lt;Response [404 Not Found]&gt;.status_code">base_url = 'http://localhost:12031'
+auth_headers = {'Authorization': 'Token test-token'}
+
+    def test_delete_order_happy_path(base_url, auth_headers):
+        order_id = "1"
+        url = f"{base_url}/api/v1/orderservice/order/{order_id}"
+        response = httpx.delete(url, headers=auth_headers, timeout=2.0)
+&gt;       assert response.status_code == 204
+E       assert 404 == 204
+E        +  where 404 = &lt;Response [404 Not Found]&gt;.status_code
+
+generated_tests\test_03_get_an_order_by_its_id.py:16: AssertionError</failure></testcase><testcase classname="test_04_delete_an_order_by_id_and_confirm_remova" name="test_get_order_happy_path" time="2.067"><failure message="assert 404 == 200&#10; +  where 404 = &lt;Response [404 Not Found]&gt;.status_code">base_url = 'http://localhost:12031'
+auth_headers = {'Authorization': 'Token test-token'}
+
+    def test_get_order_happy_path(base_url, auth_headers):
+        order_id = "1"  # assume an existing order id
+        url = f"{base_url}/api/v1/orderservice/order/{order_id}"
+        resp = httpx.get(url, headers=auth_headers, timeout=2.0)
+&gt;       assert resp.status_code == 200
+E       assert 404 == 200
+E        +  where 404 = &lt;Response [404 Not Found]&gt;.status_code
+
+generated_tests\test_04_delete_an_order_by_id_and_confirm_remova.py:10: AssertionError</failure></testcase><testcase classname="test_04_delete_an_order_by_id_and_confirm_remova" name="test_delete_order_happy_path" time="2.050"><failure message="assert 404 == 204&#10; +  where 404 = &lt;Response [404 Not Found]&gt;.status_code">base_url = 'http://localhost:12031'
+auth_headers = {'Authorization': 'Token test-token'}
+
+    def test_delete_order_happy_path(base_url, auth_headers):
+        order_id = "1"  # assume an existing order id
+        url = f"{base_url}/api/v1/orderservice/order/{order_id}"
+        resp = httpx.delete(url, headers=auth_headers, timeout=2.0)
+&gt;       assert resp.status_code == 204
+E       assert 404 == 204
+E        +  where 404 = &lt;Response [404 Not Found]&gt;.status_code
+
+generated_tests\test_04_delete_an_order_by_id_and_confirm_remova.py:16: AssertionError</failure></testcase><testcase classname="test_04_delete_an_order_by_id_and_confirm_remova" name="test_get_order_price_happy_path" time="2.083"><failure message="assert 404 == 200&#10; +  where 404 = &lt;Response [404 Not Found]&gt;.status_code">base_url = 'http://localhost:12031'
+auth_headers = {'Authorization': 'Token test-token'}
+
+    def test_get_order_price_happy_path(base_url, auth_headers):
+        order_id = "1"  # assume an existing order id
+        url = f"{base_url}/api/v1/orderservice/order/price/{order_id}"
+        resp = httpx.get(url, headers=auth_headers, timeout=2.0)
+&gt;       assert resp.status_code == 200
+E       assert 404 == 200
+E        +  where 404 = &lt;Response [404 Not Found]&gt;.status_code
+
+generated_tests\test_04_delete_an_order_by_id_and_confirm_remova.py:22: AssertionError</failure></testcase><testcase classname="test_04_delete_an_order_by_id_and_confirm_remova" name="test_get_order_missing_auth" time="2.051" /><testcase classname="test_04_delete_an_order_by_id_and_confirm_remova" name="test_delete_order_missing_auth" time="2.107" /><testcase classname="test_04_delete_an_order_by_id_and_confirm_remova" name="test_get_order_price_missing_auth" time="2.062" /><testcase classname="test_05_get_order_price_information_by_order_id" name="test_get_order_price_happy_path" time="2.053"><failure message="assert 404 == 201&#10; +  where 404 = &lt;Response [404 Not Found]&gt;.status_code">client = &lt;httpx.Client object at 0x0000011D44FF84F0&gt;
+
+    def test_get_order_price_happy_path(client):
+&gt;       order_id = _create_order(client)
+
+generated_tests\test_05_get_order_price_information_by_order_id.py:14: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = &lt;httpx.Client object at 0x0000011D44FF84F0&gt;
+
+    def _create_order(client):
+        response = client.post("/api/v1/orderservice/order", json={})
+&gt;       assert response.status_code == 201
+E       assert 404 == 201
+E        +  where 404 = &lt;Response [404 Not Found]&gt;.status_code
+
+generated_tests\test_05_get_order_price_information_by_order_id.py:10: AssertionError</failure></testcase></testsuite></testsuites>

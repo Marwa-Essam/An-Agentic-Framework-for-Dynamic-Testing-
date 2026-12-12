@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="9" skipped="0" tests="17" time="35.118" timestamp="2026-11-21T19:10:57.259285+02:00" hostname="HPZBook-22"><testcase classname="test_01_create_a_new_train_order_and_verify_it_i" name="test_create_order[payload0-200]" time="2.086"><failure message="AssertionError: assert 'id' in {'status': 1, 'data': {'id': 'order-3776c2'}}&#10; +  where {'status': 1, 'data': {'id': 'order-3776c2'}} = json()&#10; +    where json = &lt;Response [200 OK]&gt;.json">base_url = 'http://localhost:12031'
+auth_headers = {'Authorization': 'Bearer test-token'}
+payload = {'trainNumber': 'G1234', 'from': 'Shanghai', 'to': 'Beijing', 'price': 200.0}
+expected_status = 200
+
+    @pytest.mark.parametrize(
+        "payload,expected_status",
+        [
+            (
+                {
+                    "trainNumber": "G1234",
+                    "from": "Shanghai",
+                    "to": "Beijing",
+                    "price": 200.0,
+                },
+                200,
+            ),
+            (
+                {
+                    # Missing required field 'trainNumber'
+                    "from": "Shanghai",
+                    "to": "Beijing",
+                    "price": 200.0,
+                },
+                400,
+            ),
+        ],
+    )
+    def test_create_order(base_url, auth_headers, payload, expected_status):
+        with httpx.Client(base_url=base_url) as client:
+            response = client.post(
+                "/api/v1/orderservice/order",
+                headers=auth_headers,
+                json=payload,
+                timeout=2.0,
+            )
+        assert response.status_code == expected_status
+        if expected_status == 200:
+&gt;           assert "id" in response.json()
+E           AssertionError: assert 'id' in {'status': 1, 'data': {'id': 'order-3776c2'}}
+E            +  where {'status': 1, 'data': {'id': 'order-3776c2'}} = json()
+E            +    where json = &lt;Response [200 OK]&gt;.json
+
+generated_tests\test_01_create_a_new_train_order_and_verify_it_i.py:38: AssertionError</failure></testcase><testcase classname="test_01_create_a_new_train_order_and_verify_it_i" name="test_create_order[payload1-400]" time="2.016" /><testcase classname="test_01_create_a_new_train_order_and_verify_it_i" name="test_list_orders_success" time="2.031"><failure message="AssertionError: assert False&#10; +  where False = isinstance({'status': 1, 'data': [{'id': 'order-001', 'trainNumber': 'G1234', 'from': 'Shanghai', 'to': 'Beijing', ...}, {'id': 'order-3776c2', 'trainNumber': 'G1234', 'from': 'Shanghai', 'to': 'Beijing', ...}]}, list)&#10; +    where {'status': 1, 'data': [{'id': 'order-001', 'trainNumber': 'G1234', 'from': 'Shanghai', 'to': 'Beijing', ...}, {'id': 'order-3776c2', 'trainNumber': 'G1234', 'from': 'Shanghai', 'to': 'Beijing', ...}]} = json()&#10;[+1 more line; full report in element text]">base_url = 'http://localhost:12031'
+auth_headers = {'Authorization': 'Bearer test-token'}
+
+    def test_list_orders_success(base_url, auth_headers):
+        with httpx.Client(base_url=base_url) as client:
+            response = client.get(
+                "/api/v1/orderservice/order",
+                headers=auth_headers,
+                timeout=2.0,
+            )
+        assert response.status_code == 200
+&gt;       assert isinstance(response.json(), list)
+E       AssertionError: assert False
+E        +  where False = isinstance({'status': 1, 'data': [{'id': 'order-001', 'trainNumber': 'G1234', 'from': 'Shanghai', 'to': 'Beijing', ...}, {'id': 'order-3776c2', 'trainNumber': 'G1234', 'from': 'Shanghai', 'to': 'Beijing', ...}]}, list)
+E        +    where {'status': 1, 'data': [{'id': 'order-001', 'trainNumber': 'G1234', 'from': 'Shanghai', 'to': 'Beijing', ...}, {'id': 'order-3776c2', 'trainNumber': 'G1234', 'from': 'Shanghai', 'to': 'Beijing', ...}]} = json()
+E        +      where json = &lt;Response [200 OK]&gt;.json
+
+generated_tests\test_01_create_a_new_train_order_and_verify_it_i.py:49: AssertionError</failure></testcase><testcase classname="test_01_create_a_new_train_order_and_verify_it_i" name="test_get_order_success" time="2.042"><failure message="KeyError: 'id'">base_url = 'http://localhost:12031'
+auth_headers = {'Authorization': 'Bearer test-token'}
+
+    def test_get_order_success(base_url, auth_headers):
+        # First create an order to obtain a valid ID
+        with httpx.Client(base_url=base_url) as client:
+            create_resp = client.post(
+                "/api/v1/orderservice/order",
+                headers=auth_headers,
+                json={
+                    "trainNumber": "G5678",
+                    "from": "Guangzhou",
+                    "to": "Shenzhen",
+                    "price": 150.0,
+                },
+                timeout=2.0,
+            )
+        assert create_resp.status_code == 200
+&gt;       order_id = create_resp.json()["id"]
+E       KeyError: 'id'
+
+generated_tests\test_01_create_a_new_train_order_and_verify_it_i.py:67: KeyError</failure></testcase><testcase classname="test_01_create_a_new_train_order_and_verify_it_i" name="test_get_order_not_found" time="2.040" /><testcase classname="test_03_get_an_order_by_its_id" name="test_get_order_happy" time="2.032"><failure message="assert 400 == 200&#10; +  where 400 = &lt;Response [400 Bad Request]&gt;.status_code">client = &lt;httpx.Client object at 0x0000014FDBF956F0&gt;
+auth_headers = {'Authorization': 'Bearer test-token'}
+
+    def test_get_order_happy(client, auth_headers):
+&gt;       order_id = create_order(client, auth_headers)
+
+generated_tests\test_03_get_an_order_by_its_id.py:23: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = &lt;httpx.Client object at 0x0000014FDBF956F0&gt;
+auth_headers = {'Authorization': 'Bearer test-token'}
+
+    def create_order(client, auth_headers):
+        payload = {"product": "test-product", "quantity": 1}
+        response = client.post(
+            "/api/v1/orderservice/order",
+            json=payload,
+            headers=auth_headers,
+            timeout=2.0,
+        )
+&gt;       assert response.status_code == 200
+E       assert 400 == 200
+E        +  where 400 = &lt;Response [400 Bad Request]&gt;.status_code
+
+generated_tests\test_03_get_an_order_by_its_id.py:18: AssertionError</failure></testcase><testcase classname="test_03_get_an_order_by_its_id" name="test_get_order_not_found" time="2.027" /><testcase classname="test_03_get_an_order_by_its_id" name="test_delete_order_happy" time="2.041"><failure message="assert 400 == 200&#10; +  where 400 = &lt;Response [400 Bad Request]&gt;.status_code">client = &lt;httpx.Client object at 0x0000014FDBF977C0&gt;
+auth_headers = {'Authorization': 'Bearer test-token'}
+
+    def test_delete_order_happy(client, auth_headers):
+&gt;       order_id = create_order(client, auth_headers)
+
+generated_tests\test_03_get_an_order_by_its_id.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = &lt;httpx.Client object at 0x0000014FDBF977C0&gt;
+auth_headers = {'Authorization': 'Bearer test-token'}
+
+    def create_order(client, auth_headers):
+        payload = {"product": "test-product", "quantity": 1}
+        response = client.post(
+            "/api/v1/orderservice/order",
+            json=payload,
+            headers=auth_headers,
+            timeout=2.0,
+        )
+&gt;       assert response.status_code == 200
+E       assert 400 == 200
+E        +  where 400 = &lt;Response [400 Bad Request]&gt;.status_code
+
+generated_tests\test_03_get_an_order_by_its_id.py:18: AssertionError</failure></testcase><testcase classname="test_03_get_an_order_by_its_id" name="test_delete_order_not_found" time="2.042" /><testcase classname="test_03_get_an_order_by_its_id" name="test_get_order_price_happy" time="2.034"><failure message="assert 400 == 200&#10; +  where 400 = &lt;Response [400 Bad Request]&gt;.status_code">client = &lt;httpx.Client object at 0x0000014FDBF952D0&gt;
+auth_headers = {'Authorization': 'Bearer test-token'}
+
+    def test_get_order_price_happy(client, auth_headers):
+&gt;       order_id = create_order(client, auth_headers)
+
+generated_tests\test_03_get_an_order_by_its_id.py:61: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = &lt;httpx.Client object at 0x0000014FDBF952D0&gt;
+auth_headers = {'Authorization': 'Bearer test-token'}
+
+    def create_order(client, auth_headers):
+        payload = {"product": "test-product", "quantity": 1}
+        response = client.post(
+            "/api/v1/orderservice/order",
+            json=payload,
+            headers=auth_headers,
+            timeout=2.0,
+        )
+&gt;       assert response.status_code == 200
+E       assert 400 == 200
+E        +  where 400 = &lt;Response [400 Bad Request]&gt;.status_code
+
+generated_tests\test_03_get_an_order_by_its_id.py:18: AssertionError</failure></testcase><testcase classname="test_03_get_an_order_by_its_id" name="test_get_order_price_not_found" time="2.038" /><testcase classname="test_04_delete_an_order_by_id_and_confirm_remova" name="test_delete_order_happy_path" time="2.033"><failure message="assert 400 == 200&#10; +  where 400 = &lt;Response [400 Bad Request]&gt;.status_code">client = &lt;httpx.Client object at 0x0000014FDBF96F80&gt;
+
+    def test_delete_order_happy_path(client):
+        # Create an order first
+        create_resp = client.post("/api/v1/orderservice/order", json={"productId": "prod-001", "quantity": 1})
+&gt;       assert create_resp.status_code == 200
+E       assert 400 == 200
+E        +  where 400 = &lt;Response [400 Bad Request]&gt;.status_code
+
+generated_tests\test_04_delete_an_order_by_id_and_confirm_remova.py:12: AssertionError</failure></testcase><testcase classname="test_04_delete_an_order_by_id_and_confirm_remova" name="test_delete_order_not_found" time="2.029" /><testcase classname="test_04_delete_an_order_by_id_and_confirm_remova" name="test_get_order_happy_path" time="2.041"><failure message="assert 400 == 200&#10; +  where 400 = &lt;Response [400 Bad Request]&gt;.status_code">client = &lt;httpx.Client object at 0x0000014FDBF968C0&gt;
+
+    def test_get_order_happy_path(client):
+        # Create an order first
+        create_resp = client.post("/api/v1/orderservice/order", json={"productId": "prod-001", "quantity": 1})
+&gt;       assert create_resp.status_code == 200
+E       assert 400 == 200
+E        +  where 400 = &lt;Response [400 Bad Request]&gt;.status_code
+
+generated_tests\test_04_delete_an_order_by_id_and_confirm_remova.py:27: AssertionError</failure></testcase><testcase classname="test_04_delete_an_order_by_id_and_confirm_remova" name="test_get_order_not_found" time="2.043" /><testcase classname="test_04_delete_an_order_by_id_and_confirm_remova" name="test_get_order_price_happy_path" time="2.038"><failure message="assert 400 == 200&#10; +  where 400 = &lt;Response [400 Bad Request]&gt;.status_code">client = &lt;httpx.Client object at 0x0000014FDBFD7520&gt;
+
+    def test_get_order_price_happy_path(client):
+        # Create an order first
+        create_resp = client.post("/api/v1/orderservice/order", json={"productId": "prod-001", "quantity": 1})
+&gt;       assert create_resp.status_code == 200
+E       assert 400 == 200
+E        +  where 400 = &lt;Response [400 Bad Request]&gt;.status_code
+
+generated_tests\test_04_delete_an_order_by_id_and_confirm_remova.py:42: AssertionError</failure></testcase><testcase classname="test_04_delete_an_order_by_id_and_confirm_remova" name="test_get_order_price_not_found" time="2.028" /></testsuite></testsuites>

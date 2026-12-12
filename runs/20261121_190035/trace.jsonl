@@ -1,0 +1,13 @@
+{"t": 1795280449.499, "agent": "agent1", "action": "scenario_done", "scenario": 1, "valid": true, "retrieved": ["POST /api/v1/orderservice/order", "GET /api/v1/orderservice/order", "GET /api/v1/orderservice/order/{orderId}"]}
+{"t": 1795280451.192, "agent": "agent1", "action": "scenario_done", "scenario": 2, "valid": true, "retrieved": ["GET /api/v1/orderservice/order", "POST /api/v1/orderservice/order", "GET /api/v1/orderservice/order/{orderId}"]}
+{"t": 1795280452.66, "agent": "agent1", "action": "scenario_done", "scenario": 3, "valid": true, "retrieved": ["GET /api/v1/orderservice/order/{orderId}", "DELETE /api/v1/orderservice/order/{orderId}", "GET /api/v1/orderservice/order/price/{orderId}"]}
+{"t": 1795280454.417, "agent": "agent1", "action": "invalid_python_retry", "scenario": 4, "attempt": 0}
+{"t": 1795280456.39, "agent": "agent1", "action": "scenario_done", "scenario": 4, "valid": true, "retrieved": ["DELETE /api/v1/orderservice/order/{orderId}", "GET /api/v1/orderservice/order/{orderId}", "GET /api/v1/orderservice/order/price/{orderId}"]}
+{"t": 1795280460.138, "agent": "agent1", "action": "scenario_done", "scenario": 5, "valid": true, "retrieved": ["GET /api/v1/orderservice/order/price/{orderId}", "GET /api/v1/orderservice/order/{orderId}", "DELETE /api/v1/orderservice/order/{orderId}"]}
+{"t": 1795280502.628, "agent": "agent2", "action": "run_done", "label": "baseline_v1", "total": 14, "passed": 5, "failed": 9}
+{"t": 1795280541.343, "agent": "agent2", "action": "run_done", "label": "fault_500", "total": 14, "passed": 0, "failed": 14}
+{"t": 1795280584.249, "agent": "agent2", "action": "run_done", "label": "after_drift", "total": 14, "passed": 5, "failed": 9}
+{"t": 1795280584.313, "agent": "agent3", "action": "drift_detected", "changes": ["path_rename:'/api/v1/orderservice/order'->'/api/v1/orderservice/orders'", "path_rename:'/api/v1/orderservice/order/price/{orderId}'->'/api/v1/orderservice/orders/price/{orderId}'", "path_rename:'/api/v1/orderservice/order/{orderId}'->'/api/v1/orderservice/orders/{orderId}'", "auth_prefix_change:'Bearer '->'Token '"]}
+{"t": 1795280584.314, "agent": "agent3", "action": "triage", "broken": 9, "healable": 0, "left_alone": 9, "changes": 4}
+{"t": 1795280585.154, "agent": "agent3", "action": "safety_gate", "file": "conftest.py", "passed": true, "reasons": []}
+{"t": 1795280622.049, "agent": "agent2", "action": "run_done", "label": "after_heal", "total": 14, "passed": 5, "failed": 9}

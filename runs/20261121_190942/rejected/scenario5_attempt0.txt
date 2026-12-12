@@ -1,0 +1,48 @@
+import pytest
+import httpx
+
+
+def _create_order(base_url: str, auth_headers: dict) -> str:
+    """Create an order and return its ID."""
+    resp = httpx.post(
+        f"{base_url}/api/v1/orderservice/order",
+        headers=auth_headers,
+        json={},
+        timeout=2.0,
+    )
+    assert resp.status_code == 200
+    return resp.json()["id"]
+
+
+def test_get_order_price_happy_path(base_url: str, auth_headers: dict):
+    order_id = _create_order(base_url, auth_headers)
+    resp = httpx.get(
+        f"{base_url}/api/v1/orderservice/order/price/{order_id}",
+        headers=auth_headers,
+        timeout=2.0,
+    )
+    assert resp.status_code == 200
+
+
+def test_get_order_price_not_found(base_url: str, auth_headers: dict):
+    resp = httpx.get(
+        f"{base_url}/api/v1/orderservice/order/price/unknown-123",
+        headers=auth_headers,
+        timeout=2.0,
+    )
+    assert resp.status_code == 404
+
+
+def test_get_order_happy_path(base_url: str, auth_headers: dict):
+    order_id = _create_order(base_url, auth_headers)
+    resp = httpx.get(
+        f"{base_url}/api/v1/orderservice/order/{order_id}",
+        headers=auth_headers,
+        timeout=2.0,
+    )
+    assert resp.status_code == 200
+
+
+def test_get_order_not_found(base_url: str, auth_headers: dict):
+    resp = httpx.get(
+        f"{base_url}/api/v1/orderservice

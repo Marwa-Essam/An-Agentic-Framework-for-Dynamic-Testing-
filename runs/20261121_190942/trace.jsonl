@@ -1,0 +1,20 @@
+{"t": 1795280992.361, "agent": "agent1", "action": "invalid_python_retry", "scenario": 1, "attempt": 0}
+{"t": 1795280994.029, "agent": "agent1", "action": "scenario_done", "scenario": 1, "valid": true, "retrieved": ["POST /api/v1/orderservice/order", "GET /api/v1/orderservice/order", "GET /api/v1/orderservice/order/{orderId}"]}
+{"t": 1795280995.666, "agent": "agent1", "action": "invalid_python_retry", "scenario": 2, "attempt": 0}
+{"t": 1795280997.252, "agent": "agent1", "action": "scenario_done", "scenario": 2, "valid": true, "retrieved": ["GET /api/v1/orderservice/order", "POST /api/v1/orderservice/order", "GET /api/v1/orderservice/order/{orderId}"]}
+{"t": 1795280998.622, "agent": "agent1", "action": "scenario_done", "scenario": 3, "valid": true, "retrieved": ["GET /api/v1/orderservice/order/{orderId}", "DELETE /api/v1/orderservice/order/{orderId}", "GET /api/v1/orderservice/order/price/{orderId}"]}
+{"t": 1795281006.727, "agent": "agent1", "action": "invalid_python_retry", "scenario": 4, "attempt": 0}
+{"t": 1795281020.752, "agent": "agent1", "action": "scenario_done", "scenario": 4, "valid": true, "retrieved": ["DELETE /api/v1/orderservice/order/{orderId}", "GET /api/v1/orderservice/order/{orderId}", "GET /api/v1/orderservice/order/price/{orderId}"]}
+{"t": 1795281031.588, "agent": "agent1", "action": "invalid_python_retry", "scenario": 5, "attempt": 0}
+{"t": 1795281042.807, "agent": "agent1", "action": "invalid_python_retry", "scenario": 5, "attempt": 1}
+{"t": 1795281055.915, "agent": "agent1", "action": "scenario_done", "scenario": 5, "valid": true, "retrieved": ["GET /api/v1/orderservice/order/price/{orderId}", "GET /api/v1/orderservice/order/{orderId}", "DELETE /api/v1/orderservice/order/{orderId}"]}
+{"t": 1795281092.576, "agent": "agent2", "action": "run_done", "label": "baseline_v1", "total": 17, "passed": 8, "failed": 9}
+{"t": 1795281131.353, "agent": "agent2", "action": "run_done", "label": "fault_500", "total": 17, "passed": 0, "failed": 17}
+{"t": 1795281174.468, "agent": "agent2", "action": "run_done", "label": "after_drift", "total": 17, "passed": 0, "failed": 17}
+{"t": 1795281174.485, "agent": "agent3", "action": "drift_detected", "changes": ["path_rename:'/api/v1/orderservice/order'->'/api/v1/orderservice/orders'", "path_rename:'/api/v1/orderservice/order/price/{orderId}'->'/api/v1/orderservice/orders/price/{orderId}'", "path_rename:'/api/v1/orderservice/order/{orderId}'->'/api/v1/orderservice/orders/{orderId}'", "auth_prefix_change:'Bearer '->'Token '"]}
+{"t": 1795281174.486, "agent": "agent3", "action": "triage", "broken": 17, "healable": 8, "left_alone": 9, "changes": 4}
+{"t": 1795281175.323, "agent": "agent3", "action": "safety_gate", "file": "conftest.py", "passed": true, "reasons": []}
+{"t": 1795281176.941, "agent": "agent3", "action": "safety_gate", "file": "test_01_create_a_new_train_order_and_verify_it_i.py", "passed": true, "reasons": []}
+{"t": 1795281178.324, "agent": "agent3", "action": "safety_gate", "file": "test_03_get_an_order_by_its_id.py", "passed": true, "reasons": []}
+{"t": 1795281179.557, "agent": "agent3", "action": "safety_gate", "file": "test_04_delete_an_order_by_id_and_confirm_remova.py", "passed": true, "reasons": []}
+{"t": 1795281217.705, "agent": "agent2", "action": "run_done", "label": "after_heal", "total": 17, "passed": 8, "failed": 9}

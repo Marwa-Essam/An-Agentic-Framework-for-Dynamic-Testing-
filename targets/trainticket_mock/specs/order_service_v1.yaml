@@ -1,0 +1,50 @@
+openapi: 3.0.0
+info: {title: TrainTicket Order Service (mock), version: "1.0.0"}
+x-auth-prefix: Bearer
+paths:
+  /api/v1/orderservice/order:
+    get:
+      operationId: listOrders
+      summary: List all orders
+      responses: {"200": {description: list of orders}}
+    post:
+      operationId: createOrder
+      summary: Create a new train order
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [trainNumber, from, to]
+              properties:
+                trainNumber: {type: string, example: G1234}
+                from:        {type: string, example: Shanghai}
+                to:          {type: string, example: Beijing}
+                price:       {type: number, example: 200.0}
+      responses:
+        "200":
+          description: order created; the new order id is in data.id
+          links:
+            GetOrder:    {operationId: getOrder,    parameters: {orderId: "$response.body#/data/id"}}
+            DeleteOrder: {operationId: deleteOrder, parameters: {orderId: "$response.body#/data/id"}}
+            GetPrice:    {operationId: getOrderPrice, parameters: {orderId: "$response.body#/data/id"}}
+        "400": {description: missing required fields}
+  /api/v1/orderservice/order/{orderId}:
+    parameters:
+      - {name: orderId, in: path, required: true, schema: {type: string}, example: order-001}
+    get:
+      operationId: getOrder
+      summary: Get an order by id
+      responses: {"200": {description: the order}, "404": {description: order not found}}
+    delete:
+      operationId: deleteOrder
+      summary: Delete an order by id
+      responses: {"200": {description: deleted}, "404": {description: order not found}}
+  /api/v1/orderservice/order/price/{orderId}:
+    parameters:
+      - {name: orderId, in: path, required: true, schema: {type: string}, example: order-001}
+    get:
+      operationId: getOrderPrice
+      summary: Get order price information by order id
+      responses: {"200": {description: price}, "404": {description: order not found}}

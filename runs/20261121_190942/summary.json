@@ -1,0 +1,68 @@
+{
+  "llm_mode": "groq",
+  "model": "openai/gpt-oss-20b",
+  "context": "rich",
+  "agent1": {
+    "scenarios": 5,
+    "valid_at_1": 1,
+    "valid_at_3": 5,
+    "tests": 16,
+    "path_coverage": 1.0,
+    "llm_tokens": 17143
+  },
+  "baseline_v1": {
+    "label": "baseline_v1",
+    "total": 17,
+    "passed": 8,
+    "failed": 9,
+    "pass_rate": 0.4706,
+    "cases": null
+  },
+  "fault_500": {
+    "total": 17,
+    "failed": 17,
+    "detected_as": [
+      "service_error"
+    ]
+  },
+  "after_drift": {
+    "total": 17,
+    "failed": 17,
+    "categories": [
+      "auth_error"
+    ]
+  },
+  "agent3": {
+    "repairer": "llm",
+    "tests_passing_on_v1": 8,
+    "drift_broken": 8,
+    "restored_by_healing": 8,
+    "healing_rate": 1.0,
+    "preexisting_failures_not_healed": 9,
+    "pass_rate_v1": 0.4706,
+    "pass_rate_after_drift": 0.0,
+    "pass_rate_before": 0.0,
+    "pass_rate_after": 0.4706,
+    "gate_blocked": 0
+  },
+  "unsafe_patch_tests": {
+    "delete the assertion": {
+      "blocked": true,
+      "reason": [
+        "structure changed: 23 -> 15 AST nodes (statements/assertions/imports added or removed)"
+      ]
+    },
+    "weaken 200 -> 404": {
+      "blocked": true,
+      "reason": [
+        "non-string constant changed: 200 -> 404 (possible weakening of an expectation)"
+      ]
+    },
+    "unexplained URL edit": {
+      "blocked": true,
+      "reason": [
+        "unexplained string change: '/api/v1/orderservice/orders' -> '/api/v1/evil/exfiltrate'"
+      ]
+    }
+  }
+}

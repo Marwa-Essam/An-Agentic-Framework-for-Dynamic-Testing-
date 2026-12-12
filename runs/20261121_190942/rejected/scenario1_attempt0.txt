@@ -1,0 +1,29 @@
+import pytest
+import httpx
+
+DOCUMENTED_RESPONSE_CODES = {
+    "createOrder": [200, 400],
+    "listOrders": [200],
+    "getOrder": [200, 404],
+}
+
+@pytest.fixture
+def client(base_url):
+    return httpx.Client(base_url=base_url, timeout=2.0)
+
+def test_create_order_success(client, auth_headers):
+    payload = {
+        "trainNumber": "G1234",
+        "from": "Shanghai",
+        "to": "Beijing",
+        "price": 200.0
+    }
+    response = client.post("/api/v1/orderservice/order", json=payload, headers=auth_headers)
+    assert response.status_code == 200
+    data = response.json()
+    assert "id" in data
+
+def test_create_order_invalid_body(client, auth_headers):
+    payload = {
+        # Missing required field "trainNumber"
+        "from":

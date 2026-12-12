@@ -1,0 +1,5 @@
+auth:
+  - name: bearer
+    fixedHeaders:
+      - name: Authorization
+        value: "Bearer test-token"

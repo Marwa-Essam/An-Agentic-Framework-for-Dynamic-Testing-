@@ -1,0 +1,107 @@
+{
+  "label": "after_drift",
+  "total": 14,
+  "passed": 5,
+  "failed": 9,
+  "pass_rate": 0.3571,
+  "cases": [
+    {
+      "nodeid": "test_01_create_a_new_train_order_and_verify_it_i::test_create_order_happy_path",
+      "file": "test_01_create_a_new_train_order_and_verify_it_i.py",
+      "status": "failed",
+      "message": "assert 401 == 201\n +  where 401 = <Response [401 Unauthorized]>.status_code\nbase_url = 'http://localhost:12031'\nauth_headers = {'Authorization': 'Bearer test-token'}\n\n    def test_create_order_happy_path(base_url, auth_headers):\n        url = f\"{base_url}/api/v1/orderservice/order\"\n        payload = {\n            \"train_id\": \"123\",\n            \"passenger_name\": \"John Doe\",\n            \"seat_number\": \"12A\"\n        }\n        response = httpx.post(url, json=payload, headers=auth_headers, timeout=2.0)\n>       assert response.status_code == 201\nE       assert 401 == 201\nE        +  where 401 = <Res",
+      "category": "auth_error"
+    },
+    {
+      "nodeid": "test_01_create_a_new_train_order_and_verify_it_i::test_create_order_missing_auth",
+      "file": "test_01_create_a_new_train_order_and_verify_it_i.py",
+      "status": "passed",
+      "message": "\n",
+      "category": "passed"
+    },
+    {
+      "nodeid": "test_01_create_a_new_train_order_and_verify_it_i::test_list_orders_happy_path",
+      "file": "test_01_create_a_new_train_order_and_verify_it_i.py",
+      "status": "failed",
+      "message": "assert 401 == 200\n +  where 401 = <Response [401 Unauthorized]>.status_code\nbase_url = 'http://localhost:12031'\nauth_headers = {'Authorization': 'Bearer test-token'}\n\n    def test_list_orders_happy_path(base_url, auth_headers):\n        url = f\"{base_url}/api/v1/orderservice/order\"\n        response = httpx.get(url, headers=auth_headers, timeout=2.0)\n>       assert response.status_code == 200\nE       assert 401 == 200\nE        +  where 401 = <Response [401 Unauthorized]>.status_code\n\ngenerated_tests\\test_01_create_a_new_train_order_and_verify_it_i.py:35: AssertionError",
+      "category": "auth_error"
+    },
+    {
+      "nodeid": "test_01_create_a_new_train_order_and_verify_it_i::test_list_orders_missing_auth",
+      "file": "test_01_create_a_new_train_order_and_verify_it_i.py",
+      "status": "passed",
+      "message": "\n",
+      "category": "passed"
+    },
+    {
+      "nodeid": "test_01_create_a_new_train_order_and_verify_it_i::test_get_order_by_id_happy_path",
+      "file": "test_01_create_a_new_train_order_and_verify_it_i.py",
+      "status": "failed",
+      "message": "assert 401 == 201\n +  where 401 = <Response [401 Unauthorized]>.status_code\nbase_url = 'http://localhost:12031'\nauth_headers = {'Authorization': 'Bearer test-token'}\n\n    def test_get_order_by_id_happy_path(base_url, auth_headers):\n        # First create an order to obtain a valid orderId\n        create_url = f\"{base_url}/api/v1/orderservice/order\"\n        payload = {\n            \"train_id\": \"123\",\n            \"passenger_name\": \"Jane Smith\",\n            \"seat_number\": \"7B\"\n        }\n        create_resp = httpx.post(create_url, json=payload, headers=auth_headers, timeout=2.0)\n>       assert cre",
+      "category": "auth_error"
+    },
+    {
+      "nodeid": "test_03_get_an_order_by_its_id::test_get_order_happy_path",
+      "file": "test_03_get_an_order_by_its_id.py",
+      "status": "failed",
+      "message": "assert 401 == 200\n +  where 401 = <Response [401 Unauthorized]>.status_code\nbase_url = 'http://localhost:12031'\nauth_headers = {'Authorization': 'Bearer test-token'}\n\n    def test_get_order_happy_path(base_url, auth_headers):\n        order_id = \"1\"\n        url = f\"{base_url}/api/v1/orderservice/order/{order_id}\"\n        response = httpx.get(url, headers=auth_headers, timeout=2.0)\n>       assert response.status_code == 200\nE       assert 401 == 200\nE        +  where 401 = <Response [401 Unauthorized]>.status_code\n\ngenerated_tests\\test_03_get_an_order_by_its_id.py:10: AssertionError",
+      "category": "auth_error"
+    },
+    {
+      "nodeid": "test_03_get_an_order_by_its_id::test_delete_order_happy_path",
+      "file": "test_03_get_an_order_by_its_id.py",
+      "status": "failed",
+      "message": "assert 401 == 204\n +  where 401 = <Response [401 Unauthorized]>.status_code\nbase_url = 'http://localhost:12031'\nauth_headers = {'Authorization': 'Bearer test-token'}\n\n    def test_delete_order_happy_path(base_url, auth_headers):\n        order_id = \"1\"\n        url = f\"{base_url}/api/v1/orderservice/order/{order_id}\"\n        response = httpx.delete(url, headers=auth_headers, timeout=2.0)\n>       assert response.status_code == 204\nE       assert 401 == 204\nE        +  where 401 = <Response [401 Unauthorized]>.status_code\n\ngenerated_tests\\test_03_get_an_order_by_its_id.py:16: AssertionError",
+      "category": "auth_error"
+    },
+    {
+      "nodeid": "test_04_delete_an_order_by_id_and_confirm_remova::test_get_order_happy_path",
+      "file": "test_04_delete_an_order_by_id_and_confirm_remova.py",
+      "status": "failed",
+      "message": "assert 401 == 200\n +  where 401 = <Response [401 Unauthorized]>.status_code\nbase_url = 'http://localhost:12031'\nauth_headers = {'Authorization': 'Bearer test-token'}\n\n    def test_get_order_happy_path(base_url, auth_headers):\n        order_id = \"1\"  # assume an existing order id\n        url = f\"{base_url}/api/v1/orderservice/order/{order_id}\"\n        resp = httpx.get(url, headers=auth_headers, timeout=2.0)\n>       assert resp.status_code == 200\nE       assert 401 == 200\nE        +  where 401 = <Response [401 Unauthorized]>.status_code\n\ngenerated_tests\\test_04_delete_an_order_by_id_and_confirm_",
+      "category": "auth_error"
+    },
+    {
+      "nodeid": "test_04_delete_an_order_by_id_and_confirm_remova::test_delete_order_happy_path",
+      "file": "test_04_delete_an_order_by_id_and_confirm_remova.py",
+      "status": "failed",
+      "message": "assert 401 == 204\n +  where 401 = <Response [401 Unauthorized]>.status_code\nbase_url = 'http://localhost:12031'\nauth_headers = {'Authorization': 'Bearer test-token'}\n\n    def test_delete_order_happy_path(base_url, auth_headers):\n        order_id = \"1\"  # assume an existing order id\n        url = f\"{base_url}/api/v1/orderservice/order/{order_id}\"\n        resp = httpx.delete(url, headers=auth_headers, timeout=2.0)\n>       assert resp.status_code == 204\nE       assert 401 == 204\nE        +  where 401 = <Response [401 Unauthorized]>.status_code\n\ngenerated_tests\\test_04_delete_an_order_by_id_and_co",
+      "category": "auth_error"
+    },
+    {
+      "nodeid": "test_04_delete_an_order_by_id_and_confirm_remova::test_get_order_price_happy_path",
+      "file": "test_04_delete_an_order_by_id_and_confirm_remova.py",
+      "status": "failed",
+      "message": "assert 401 == 200\n +  where 401 = <Response [401 Unauthorized]>.status_code\nbase_url = 'http://localhost:12031'\nauth_headers = {'Authorization': 'Bearer test-token'}\n\n    def test_get_order_price_happy_path(base_url, auth_headers):\n        order_id = \"1\"  # assume an existing order id\n        url = f\"{base_url}/api/v1/orderservice/order/price/{order_id}\"\n        resp = httpx.get(url, headers=auth_headers, timeout=2.0)\n>       assert resp.status_code == 200\nE       assert 401 == 200\nE        +  where 401 = <Response [401 Unauthorized]>.status_code\n\ngenerated_tests\\test_04_delete_an_order_by_id_",
+      "category": "auth_error"
+    },
+    {
+      "nodeid": "test_04_delete_an_order_by_id_and_confirm_remova::test_get_order_missing_auth",
+      "file": "test_04_delete_an_order_by_id_and_confirm_remova.py",
+      "status": "passed",
+      "message": "\n",
+      "category": "passed"
+    },
+    {
+      "nodeid": "test_04_delete_an_order_by_id_and_confirm_remova::test_delete_order_missing_auth",
+      "file": "test_04_delete_an_order_by_id_and_confirm_remova.py",
+      "status": "passed",
+      "message": "\n",
+      "category": "passed"
+    },
+    {
+      "nodeid": "test_04_delete_an_order_by_id_and_confirm_remova::test_get_order_price_missing_auth",
+      "file": "test_04_delete_an_order_by_id_and_confirm_remova.py",
+      "status": "passed",
+      "message": "\n",
+      "category": "passed"
+    },
+    {
+      "nodeid": "test_05_get_order_price_information_by_order_id::test_get_order_price_happy_path",
+      "file": "test_05_get_order_price_information_by_order_id.py",
+      "status": "failed",
+      "message": "assert 401 == 201\n +  where 401 = <Response [401 Unauthorized]>.status_code\nclient = <httpx.Client object at 0x000001477D76AFB0>\n\n    def test_get_order_price_happy_path(client):\n>       order_id = _create_order(client)\n\ngenerated_tests\\test_05_get_order_price_information_by_order_id.py:14: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nclient = <httpx.Client object at 0x000001477D76AFB0>\n\n    def _create_order(client):\n        response = client.post(\"/api/v1/orderservice/order\", json={})\n>       assert response.status_code == 201\nE       assert 401 == 201\nE ",
+      "category": "auth_error"
+    }
+  ]
+}

@@ -1,0 +1,233 @@
+{
+  "label": "fault_500",
+  "total": 32,
+  "passed": 0,
+  "failed": 32,
+  "pass_rate": 0.0,
+  "cases": [
+    {
+      "nodeid": "test_01_create_a_new_train_order_and_verify_it_i::test_post__api_v1_orderservice_order_happy",
+      "file": "test_01_create_a_new_train_order_and_verify_it_i.py",
+      "status": "failed",
+      "message": "AssertionError: 500 {\"status\": 0, \"msg\": \"Internal Server Error\"}\nassert 500 == 200\n +  where 500 = <Response [500 Internal Server Error]>.status_code\nbase_url = 'http://localhost:12031'\nauth_headers = {'Authorization': 'Bearer test-token'}\n\n    def test_post__api_v1_orderservice_order_happy(base_url, auth_headers):\n        r = httpx.post(base_url + '/api/v1/orderservice/order', headers=auth_headers, timeout=TIMEOUT,\n                       json={'trainNumber': 'G1234', 'from': 'Shanghai', 'to': 'Beijing'})\n>       assert r.status_code == 200, f'{r.status_code} {r.text}'\nE       AssertionError:",
+      "category": "service_error"
+    },
+    {
+      "nodeid": "test_01_create_a_new_train_order_and_verify_it_i::test_post__api_v1_orderservice_order_missing_fields",
+      "file": "test_01_create_a_new_train_order_and_verify_it_i.py",
+      "status": "failed",
+      "message": "AssertionError: 500 {\"status\": 0, \"msg\": \"Internal Server Error\"}\nassert 500 == 400\n +  where 500 = <Response [500 Internal Server Error]>.status_code\nbase_url = 'http://localhost:12031'\nauth_headers = {'Authorization': 'Bearer test-token'}\n\n    def test_post__api_v1_orderservice_order_missing_fields(base_url, auth_headers):\n        r = httpx.post(base_url + '/api/v1/orderservice/order', headers=auth_headers, timeout=TIMEOUT, json={})\n>       assert r.status_code == 400, f'{r.status_code} {r.text}'\nE       AssertionError: 500 {\"status\": 0, \"msg\": \"Internal Server Error\"}\nE       assert 500 == ",
+      "category": "service_error"
+    },
+    {
+      "nodeid": "test_01_create_a_new_train_order_and_verify_it_i::test_post__api_v1_orderservice_order_no_auth",
+      "file": "test_01_create_a_new_train_order_and_verify_it_i.py",
+      "status": "failed",
+      "message": "AssertionError: 500 {\"status\": 0, \"msg\": \"Internal Server Error\"}\nassert 500 == 401\n +  where 500 = <Response [500 Internal Server Error]>.status_code\nbase_url = 'http://localhost:12031'\n\n    def test_post__api_v1_orderservice_order_no_auth(base_url):\n        r = httpx.request('POST', base_url + '/api/v1/orderservice/order', timeout=TIMEOUT)\n>       assert r.status_code == 401, f'{r.status_code} {r.text}'\nE       AssertionError: 500 {\"status\": 0, \"msg\": \"Internal Server Error\"}\nE       assert 500 == 401\nE        +  where 500 = <Response [500 Internal Server Error]>.status_code\n\ngenerated_tests",
+      "category": "service_error"
+    },
+    {
+      "nodeid": "test_01_create_a_new_train_order_and_verify_it_i::test_get__api_v1_orderservice_order_happy",
+      "file": "test_01_create_a_new_train_order_and_verify_it_i.py",
+      "status": "failed",
+      "message": "AssertionError: 500 {\"status\": 0, \"msg\": \"Internal Server Error\"}\nassert 500 == 200\n +  where 500 = <Response [500 Internal Server Error]>.status_code\nbase_url = 'http://localhost:12031'\nauth_headers = {'Authorization': 'Bearer test-token'}\n\n    def test_get__api_v1_orderservice_order_happy(base_url, auth_headers):\n        r = httpx.get(base_url + '/api/v1/orderservice/order', headers=auth_headers, timeout=TIMEOUT)\n>       assert r.status_code == 200, f'{r.status_code} {r.text}'\nE       AssertionError: 500 {\"status\": 0, \"msg\": \"Internal Server Error\"}\nE       assert 500 == 200\nE        +  wher",
+      "category": "service_error"
+    },
+    {
+      "nodeid": "test_01_create_a_new_train_order_and_verify_it_i::test_get__api_v1_orderservice_order_no_auth",
+      "file": "test_01_create_a_new_train_order_and_verify_it_i.py",
+      "status": "failed",
+      "message": "AssertionError: 500 {\"status\": 0, \"msg\": \"Internal Server Error\"}\nassert 500 == 401\n +  where 500 = <Response [500 Internal Server Error]>.status_code\nbase_url = 'http://localhost:12031'\n\n    def test_get__api_v1_orderservice_order_no_auth(base_url):\n        r = httpx.request('GET', base_url + '/api/v1/orderservice/order', timeout=TIMEOUT)\n>       assert r.status_code == 401, f'{r.status_code} {r.text}'\nE       AssertionError: 500 {\"status\": 0, \"msg\": \"Internal Server Error\"}\nE       assert 500 == 401\nE        +  where 500 = <Response [500 Internal Server Error]>.status_code\n\ngenerated_tests\\t",
+      "category": "service_error"
+    },
+    {
+      "nodeid": "test_01_create_a_new_train_order_and_verify_it_i::test_get__api_v1_orderservice_order_orderid_happy",
+      "file": "test_01_create_a_new_train_order_and_verify_it_i.py",
+      "status": "failed",
+      "message": "AssertionError: 500 {\"status\": 0, \"msg\": \"Internal Server Error\"}\nassert 500 == 200\n +  where 500 = <Response [500 Internal Server Error]>.status_code\nbase_url = 'http://localhost:12031'\nauth_headers = {'Authorization': 'Bearer test-token'}\n\n    def test_get__api_v1_orderservice_order_orderid_happy(base_url, auth_headers):\n        r = httpx.get(base_url + '/api/v1/orderservice/order/order-001', headers=auth_headers, timeout=TIMEOUT)\n>       assert r.status_code == 200, f'{r.status_code} {r.text}'\nE       AssertionError: 500 {\"status\": 0, \"msg\": \"Internal Server Error\"}\nE       assert 500 == 20",
+      "category": "service_error"
+    },
+    {
+      "nodeid": "test_01_create_a_new_train_order_and_verify_it_i::test_get__api_v1_orderservice_order_orderid_no_auth",
+      "file": "test_01_create_a_new_train_order_and_verify_it_i.py",
+      "status": "failed",
+      "message": "AssertionError: 500 {\"status\": 0, \"msg\": \"Internal Server Error\"}\nassert 500 == 401\n +  where 500 = <Response [500 Internal Server Error]>.status_code\nbase_url = 'http://localhost:12031'\n\n    def test_get__api_v1_orderservice_order_orderid_no_auth(base_url):\n        r = httpx.request('GET', base_url + '/api/v1/orderservice/order/order-001', timeout=TIMEOUT)\n>       assert r.status_code == 401, f'{r.status_code} {r.text}'\nE       AssertionError: 500 {\"status\": 0, \"msg\": \"Internal Server Error\"}\nE       assert 500 == 401\nE        +  where 500 = <Response [500 Internal Server Error]>.status_code\n",
+      "category": "service_error"
+    },
+    {
+      "nodeid": "test_02_list_all_existing_orders::test_get__api_v1_orderservice_order_happy",
+      "file": "test_02_list_all_existing_orders.py",
+      "status": "failed",
+      "message": "AssertionError: 500 {\"status\": 0, \"msg\": \"Internal Server Error\"}\nassert 500 == 200\n +  where 500 = <Response [500 Internal Server Error]>.status_code\nbase_url = 'http://localhost:12031'\nauth_headers = {'Authorization': 'Bearer test-token'}\n\n    def test_get__api_v1_orderservice_order_happy(base_url, auth_headers):\n        r = httpx.get(base_url + '/api/v1/orderservice/order', headers=auth_headers, timeout=TIMEOUT)\n>       assert r.status_code == 200, f'{r.status_code} {r.text}'\nE       AssertionError: 500 {\"status\": 0, \"msg\": \"Internal Server Error\"}\nE       assert 500 == 200\nE        +  wher",
+      "category": "service_error"
+    },
+    {
+      "nodeid": "test_02_list_all_existing_orders::test_get__api_v1_orderservice_order_no_auth",
+      "file": "test_02_list_all_existing_orders.py",
+      "status": "failed",
+      "message": "AssertionError: 500 {\"status\": 0, \"msg\": \"Internal Server Error\"}\nassert 500 == 401\n +  where 500 = <Response [500 Internal Server Error]>.status_code\nbase_url = 'http://localhost:12031'\n\n    def test_get__api_v1_orderservice_order_no_auth(base_url):\n        r = httpx.request('GET', base_url + '/api/v1/orderservice/order', timeout=TIMEOUT)\n>       assert r.status_code == 401, f'{r.status_code} {r.text}'\nE       AssertionError: 500 {\"status\": 0, \"msg\": \"Internal Server Error\"}\nE       assert 500 == 401\nE        +  where 500 = <Response [500 Internal Server Error]>.status_code\n\ngenerated_tests\\t",
+      "category": "service_error"
+    },
+    {
+      "nodeid": "test_02_list_all_existing_orders::test_post__api_v1_orderservice_order_happy",
+      "file": "test_02_list_all_existing_orders.py",
+      "status": "failed",
+      "message": "AssertionError: 500 {\"status\": 0, \"msg\": \"Internal Server Error\"}\nassert 500 == 200\n +  where 500 = <Response [500 Internal Server Error]>.status_code\nbase_url = 'http://localhost:12031'\nauth_headers = {'Authorization': 'Bearer test-token'}\n\n    def test_post__api_v1_orderservice_order_happy(base_url, auth_headers):\n        r = httpx.post(base_url + '/api/v1/orderservice/order', headers=auth_headers, timeout=TIMEOUT,\n                       json={'trainNumber': 'G1234', 'from': 'Shanghai', 'to': 'Beijing'})\n>       assert r.status_code == 200, f'{r.status_code} {r.text}'\nE       AssertionError:",
+      "category": "service_error"
+    },
+    {
+      "nodeid": "test_02_list_all_existing_orders::test_post__api_v1_orderservice_order_missing_fields",
+      "file": "test_02_list_all_existing_orders.py",
+      "status": "failed",
+      "message": "AssertionError: 500 {\"status\": 0, \"msg\": \"Internal Server Error\"}\nassert 500 == 400\n +  where 500 = <Response [500 Internal Server Error]>.status_code\nbase_url = 'http://localhost:12031'\nauth_headers = {'Authorization': 'Bearer test-token'}\n\n    def test_post__api_v1_orderservice_order_missing_fields(base_url, auth_headers):\n        r = httpx.post(base_url + '/api/v1/orderservice/order', headers=auth_headers, timeout=TIMEOUT, json={})\n>       assert r.status_code == 400, f'{r.status_code} {r.text}'\nE       AssertionError: 500 {\"status\": 0, \"msg\": \"Internal Server Error\"}\nE       assert 500 == ",
+      "category": "service_error"
+    },
+    {
+      "nodeid": "test_02_list_all_existing_orders::test_post__api_v1_orderservice_order_no_auth",
+      "file": "test_02_list_all_existing_orders.py",
+      "status": "failed",
+      "message": "AssertionError: 500 {\"status\": 0, \"msg\": \"Internal Server Error\"}\nassert 500 == 401\n +  where 500 = <Response [500 Internal Server Error]>.status_code\nbase_url = 'http://localhost:12031'\n\n    def test_post__api_v1_orderservice_order_no_auth(base_url):\n        r = httpx.request('POST', base_url + '/api/v1/orderservice/order', timeout=TIMEOUT)\n>       assert r.status_code == 401, f'{r.status_code} {r.text}'\nE       AssertionError: 500 {\"status\": 0, \"msg\": \"Internal Server Error\"}\nE       assert 500 == 401\nE        +  where 500 = <Response [500 Internal Server Error]>.status_code\n\ngenerated_tests",
+      "category": "service_error"
+    },
+    {
+      "nodeid": "test_02_list_all_existing_orders::test_get__api_v1_orderservice_order_orderid_happy",
+      "file": "test_02_list_all_existing_orders.py",
+      "status": "failed",
+      "message": "AssertionError: 500 {\"status\": 0, \"msg\": \"Internal Server Error\"}\nassert 500 == 200\n +  where 500 = <Response [500 Internal Server Error]>.status_code\nbase_url = 'http://localhost:12031'\nauth_headers = {'Authorization': 'Bearer test-token'}\n\n    def test_get__api_v1_orderservice_order_orderid_happy(base_url, auth_headers):\n        r = httpx.get(base_url + '/api/v1/orderservice/order/order-001', headers=auth_headers, timeout=TIMEOUT)\n>       assert r.status_code == 200, f'{r.status_code} {r.text}'\nE       AssertionError: 500 {\"status\": 0, \"msg\": \"Internal Server Error\"}\nE       assert 500 == 20",
+      "category": "service_error"
+    },
+    {
+      "nodeid": "test_02_list_all_existing_orders::test_get__api_v1_orderservice_order_orderid_no_auth",
+      "file": "test_02_list_all_existing_orders.py",
+      "status": "failed",
+      "message": "AssertionError: 500 {\"status\": 0, \"msg\": \"Internal Server Error\"}\nassert 500 == 401\n +  where 500 = <Response [500 Internal Server Error]>.status_code\nbase_url = 'http://localhost:12031'\n\n    def test_get__api_v1_orderservice_order_orderid_no_auth(base_url):\n        r = httpx.request('GET', base_url + '/api/v1/orderservice/order/order-001', timeout=TIMEOUT)\n>       assert r.status_code == 401, f'{r.status_code} {r.text}'\nE       AssertionError: 500 {\"status\": 0, \"msg\": \"Internal Server Error\"}\nE       assert 500 == 401\nE        +  where 500 = <Response [500 Internal Server Error]>.status_code\n",
+      "category": "service_error"
+    },
+    {
+      "nodeid": "test_03_get_an_order_by_its_id::test_get__api_v1_orderservice_order_orderid_happy",
+      "file": "test_03_get_an_order_by_its_id.py",
+      "status": "failed",
+      "message": "AssertionError: 500 {\"status\": 0, \"msg\": \"Internal Server Error\"}\nassert 500 == 200\n +  where 500 = <Response [500 Internal Server Error]>.status_code\nbase_url = 'http://localhost:12031'\nauth_headers = {'Authorization': 'Bearer test-token'}\n\n    def test_get__api_v1_orderservice_order_orderid_happy(base_url, auth_headers):\n        r = httpx.get(base_url + '/api/v1/orderservice/order/order-001', headers=auth_headers, timeout=TIMEOUT)\n>       assert r.status_code == 200, f'{r.status_code} {r.text}'\nE       AssertionError: 500 {\"status\": 0, \"msg\": \"Internal Server Error\"}\nE       assert 500 == 20",
+      "category": "service_error"
+    },
+    {
+      "nodeid": "test_03_get_an_order_by_its_id::test_get__api_v1_orderservice_order_orderid_no_auth",
+      "file": "test_03_get_an_order_by_its_id.py",
+      "status": "failed",
+      "message": "AssertionError: 500 {\"status\": 0, \"msg\": \"Internal Server Error\"}\nassert 500 == 401\n +  where 500 = <Response [500 Internal Server Error]>.status_code\nbase_url = 'http://localhost:12031'\n\n    def test_get__api_v1_orderservice_order_orderid_no_auth(base_url):\n        r = httpx.request('GET', base_url + '/api/v1/orderservice/order/order-001', timeout=TIMEOUT)\n>       assert r.status_code == 401, f'{r.status_code} {r.text}'\nE       AssertionError: 500 {\"status\": 0, \"msg\": \"Internal Server Error\"}\nE       assert 500 == 401\nE        +  where 500 = <Response [500 Internal Server Error]>.status_code\n",
+      "category": "service_error"
+    },
+    {
+      "nodeid": "test_03_get_an_order_by_its_id::test_delete__api_v1_orderservice_order_orderid_happy",
+      "file": "test_03_get_an_order_by_its_id.py",
+      "status": "failed",
+      "message": "AssertionError: 500 {\"status\": 0, \"msg\": \"Internal Server Error\"}\nassert 500 == 200\n +  where 500 = <Response [500 Internal Server Error]>.status_code\nbase_url = 'http://localhost:12031'\nauth_headers = {'Authorization': 'Bearer test-token'}\n\n    def test_delete__api_v1_orderservice_order_orderid_happy(base_url, auth_headers):\n        c = httpx.post(base_url + '/api/v1/orderservice/order', headers=auth_headers, timeout=TIMEOUT,\n                       json={'trainNumber': 'G1234', 'from': 'Shanghai', 'to': 'Beijing'})\n>       assert c.status_code == 200, f'{c.status_code} {c.text}'\nE       Asser",
+      "category": "service_error"
+    },
+    {
+      "nodeid": "test_03_get_an_order_by_its_id::test_delete__api_v1_orderservice_order_orderid_no_auth",
+      "file": "test_03_get_an_order_by_its_id.py",
+      "status": "failed",
+      "message": "AssertionError: 500 {\"status\": 0, \"msg\": \"Internal Server Error\"}\nassert 500 == 401\n +  where 500 = <Response [500 Internal Server Error]>.status_code\nbase_url = 'http://localhost:12031'\n\n    def test_delete__api_v1_orderservice_order_orderid_no_auth(base_url):\n        r = httpx.request('DELETE', base_url + '/api/v1/orderservice/order/order-001', timeout=TIMEOUT)\n>       assert r.status_code == 401, f'{r.status_code} {r.text}'\nE       AssertionError: 500 {\"status\": 0, \"msg\": \"Internal Server Error\"}\nE       assert 500 == 401\nE        +  where 500 = <Response [500 Internal Server Error]>.status",
+      "category": "service_error"
+    },
+    {
+      "nodeid": "test_03_get_an_order_by_its_id::test_get__api_v1_orderservice_order_price_orderid_happy",
+      "file": "test_03_get_an_order_by_its_id.py",
+      "status": "failed",
+      "message": "AssertionError: 500 {\"status\": 0, \"msg\": \"Internal Server Error\"}\nassert 500 == 200\n +  where 500 = <Response [500 Internal Server Error]>.status_code\nbase_url = 'http://localhost:12031'\nauth_headers = {'Authorization': 'Bearer test-token'}\n\n    def test_get__api_v1_orderservice_order_price_orderid_happy(base_url, auth_headers):\n        r = httpx.get(base_url + '/api/v1/orderservice/order/price/order-001', headers=auth_headers, timeout=TIMEOUT)\n>       assert r.status_code == 200, f'{r.status_code} {r.text}'\nE       AssertionError: 500 {\"status\": 0, \"msg\": \"Internal Server Error\"}\nE       asse",
+      "category": "service_error"
+    },
+    {
+      "nodeid": "test_03_get_an_order_by_its_id::test_get__api_v1_orderservice_order_price_orderid_no_auth",
+      "file": "test_03_get_an_order_by_its_id.py",
+      "status": "failed",
+      "message": "AssertionError: 500 {\"status\": 0, \"msg\": \"Internal Server Error\"}\nassert 500 == 401\n +  where 500 = <Response [500 Internal Server Error]>.status_code\nbase_url = 'http://localhost:12031'\n\n    def test_get__api_v1_orderservice_order_price_orderid_no_auth(base_url):\n        r = httpx.request('GET', base_url + '/api/v1/orderservice/order/price/order-001', timeout=TIMEOUT)\n>       assert r.status_code == 401, f'{r.status_code} {r.text}'\nE       AssertionError: 500 {\"status\": 0, \"msg\": \"Internal Server Error\"}\nE       assert 500 == 401\nE        +  where 500 = <Response [500 Internal Server Error]>.",
+      "category": "service_error"
+    },
+    {
+      "nodeid": "test_04_delete_an_order_by_id_and_confirm_remova::test_delete__api_v1_orderservice_order_orderid_happy",
+      "file": "test_04_delete_an_order_by_id_and_confirm_remova.py",
+      "status": "failed",
+      "message": "AssertionError: 500 {\"status\": 0, \"msg\": \"Internal Server Error\"}\nassert 500 == 200\n +  where 500 = <Response [500 Internal Server Error]>.status_code\nbase_url = 'http://localhost:12031'\nauth_headers = {'Authorization': 'Bearer test-token'}\n\n    def test_delete__api_v1_orderservice_order_orderid_happy(base_url, auth_headers):\n        c = httpx.post(base_url + '/api/v1/orderservice/order', headers=auth_headers, timeout=TIMEOUT,\n                       json={'trainNumber': 'G1234', 'from': 'Shanghai', 'to': 'Beijing'})\n>       assert c.status_code == 200, f'{c.status_code} {c.text}'\nE       Asser",
+      "category": "service_error"
+    },
+    {
+      "nodeid": "test_04_delete_an_order_by_id_and_confirm_remova::test_delete__api_v1_orderservice_order_orderid_no_auth",
+      "file": "test_04_delete_an_order_by_id_and_confirm_remova.py",
+      "status": "failed",
+      "message": "AssertionError: 500 {\"status\": 0, \"msg\": \"Internal Server Error\"}\nassert 500 == 401\n +  where 500 = <Response [500 Internal Server Error]>.status_code\nbase_url = 'http://localhost:12031'\n\n    def test_delete__api_v1_orderservice_order_orderid_no_auth(base_url):\n        r = httpx.request('DELETE', base_url + '/api/v1/orderservice/order/order-001', timeout=TIMEOUT)\n>       assert r.status_code == 401, f'{r.status_code} {r.text}'\nE       AssertionError: 500 {\"status\": 0, \"msg\": \"Internal Server Error\"}\nE       assert 500 == 401\nE        +  where 500 = <Response [500 Internal Server Error]>.status",
+      "category": "service_error"
+    },
+    {
+      "nodeid": "test_04_delete_an_order_by_id_and_confirm_remova::test_get__api_v1_orderservice_order_orderid_happy",
+      "file": "test_04_delete_an_order_by_id_and_confirm_remova.py",
+      "status": "failed",
+      "message": "AssertionError: 500 {\"status\": 0, \"msg\": \"Internal Server Error\"}\nassert 500 == 200\n +  where 500 = <Response [500 Internal Server Error]>.status_code\nbase_url = 'http://localhost:12031'\nauth_headers = {'Authorization': 'Bearer test-token'}\n\n    def test_get__api_v1_orderservice_order_orderid_happy(base_url, auth_headers):\n        r = httpx.get(base_url + '/api/v1/orderservice/order/order-001', headers=auth_headers, timeout=TIMEOUT)\n>       assert r.status_code == 200, f'{r.status_code} {r.text}'\nE       AssertionError: 500 {\"status\": 0, \"msg\": \"Internal Server Error\"}\nE       assert 500 == 20",
+      "category": "service_error"
+    },
+    {
+      "nodeid": "test_04_delete_an_order_by_id_and_confirm_remova::test_get__api_v1_orderservice_order_orderid_no_auth",
+      "file": "test_04_delete_an_order_by_id_and_confirm_remova.py",
+      "status": "failed",
+      "message": "AssertionError: 500 {\"status\": 0, \"msg\": \"Internal Server Error\"}\nassert 500 == 401\n +  where 500 = <Response [500 Internal Server Error]>.status_code\nbase_url = 'http://localhost:12031'\n\n    def test_get__api_v1_orderservice_order_orderid_no_auth(base_url):\n        r = httpx.request('GET', base_url + '/api/v1/orderservice/order/order-001', timeout=TIMEOUT)\n>       assert r.status_code == 401, f'{r.status_code} {r.text}'\nE       AssertionError: 500 {\"status\": 0, \"msg\": \"Internal Server Error\"}\nE       assert 500 == 401\nE        +  where 500 = <Response [500 Internal Server Error]>.status_code\n",
+      "category": "service_error"
+    },
+    {
+      "nodeid": "test_04_delete_an_order_by_id_and_confirm_remova::test_get__api_v1_orderservice_order_price_orderid_happy",
+      "file": "test_04_delete_an_order_by_id_and_confirm_remova.py",
+      "status": "failed",
+      "message": "AssertionError: 500 {\"status\": 0, \"msg\": \"Internal Server Error\"}\nassert 500 == 200\n +  where 500 = <Response [500 Internal Server Error]>.status_code\nbase_url = 'http://localhost:12031'\nauth_headers = {'Authorization': 'Bearer test-token'}\n\n    def test_get__api_v1_orderservice_order_price_orderid_happy(base_url, auth_headers):\n        r = httpx.get(base_url + '/api/v1/orderservice/order/price/order-001', headers=auth_headers, timeout=TIMEOUT)\n>       assert r.status_code == 200, f'{r.status_code} {r.text}'\nE       AssertionError: 500 {\"status\": 0, \"msg\": \"Internal Server Error\"}\nE       asse",
+      "category": "service_error"
+    },
+    {
+      "nodeid": "test_04_delete_an_order_by_id_and_confirm_remova::test_get__api_v1_orderservice_order_price_orderid_no_auth",
+      "file": "test_04_delete_an_order_by_id_and_confirm_remova.py",
+      "status": "failed",
+      "message": "AssertionError: 500 {\"status\": 0, \"msg\": \"Internal Server Error\"}\nassert 500 == 401\n +  where 500 = <Response [500 Internal Server Error]>.status_code\nbase_url = 'http://localhost:12031'\n\n    def test_get__api_v1_orderservice_order_price_orderid_no_auth(base_url):\n        r = httpx.request('GET', base_url + '/api/v1/orderservice/order/price/order-001', timeout=TIMEOUT)\n>       assert r.status_code == 401, f'{r.status_code} {r.text}'\nE       AssertionError: 500 {\"status\": 0, \"msg\": \"Internal Server Error\"}\nE       assert 500 == 401\nE        +  where 500 = <Response [500 Internal Server Error]>.",
+      "category": "service_error"
+    },
+    {
+      "nodeid": "test_05_get_order_price_information_by_order_id::test_get__api_v1_orderservice_order_price_orderid_happy",
+      "file": "test_05_get_order_price_information_by_order_id.py",
+      "status": "failed",
+      "message": "AssertionError: 500 {\"status\": 0, \"msg\": \"Internal Server Error\"}\nassert 500 == 200\n +  where 500 = <Response [500 Internal Server Error]>.status_code\nbase_url = 'http://localhost:12031'\nauth_headers = {'Authorization': 'Bearer test-token'}\n\n    def test_get__api_v1_orderservice_order_price_orderid_happy(base_url, auth_headers):\n        r = httpx.get(base_url + '/api/v1/orderservice/order/price/order-001', headers=auth_headers, timeout=TIMEOUT)\n>       assert r.status_code == 200, f'{r.status_code} {r.text}'\nE       AssertionError: 500 {\"status\": 0, \"msg\": \"Internal Server Error\"}\nE       asse",
+      "category": "service_error"
+    },
+    {
+      "nodeid": "test_05_get_order_price_information_by_order_id::test_get__api_v1_orderservice_order_price_orderid_no_auth",
+      "file": "test_05_get_order_price_information_by_order_id.py",
+      "status": "failed",
+      "message": "AssertionError: 500 {\"status\": 0, \"msg\": \"Internal Server Error\"}\nassert 500 == 401\n +  where 500 = <Response [500 Internal Server Error]>.status_code\nbase_url = 'http://localhost:12031'\n\n    def test_get__api_v1_orderservice_order_price_orderid_no_auth(base_url):\n        r = httpx.request('GET', base_url + '/api/v1/orderservice/order/price/order-001', timeout=TIMEOUT)\n>       assert r.status_code == 401, f'{r.status_code} {r.text}'\nE       AssertionError: 500 {\"status\": 0, \"msg\": \"Internal Server Error\"}\nE       assert 500 == 401\nE        +  where 500 = <Response [500 Internal Server Error]>.",
+      "category": "service_error"
+    },
+    {
+      "nodeid": "test_05_get_order_price_information_by_order_id::test_get__api_v1_orderservice_order_orderid_happy",
+      "file": "test_05_get_order_price_information_by_order_id.py",
+      "status": "failed",
+      "message": "AssertionError: 500 {\"status\": 0, \"msg\": \"Internal Server Error\"}\nassert 500 == 200\n +  where 500 = <Response [500 Internal Server Error]>.status_code\nbase_url = 'http://localhost:12031'\nauth_headers = {'Authorization': 'Bearer test-token'}\n\n    def test_get__api_v1_orderservice_order_orderid_happy(base_url, auth_headers):\n        r = httpx.get(base_url + '/api/v1/orderservice/order/order-001', headers=auth_headers, timeout=TIMEOUT)\n>       assert r.status_code == 200, f'{r.status_code} {r.text}'\nE       AssertionError: 500 {\"status\": 0, \"msg\": \"Internal Server Error\"}\nE       assert 500 == 20",
+      "category": "service_error"
+    },
+    {
+      "nodeid": "test_05_get_order_price_information_by_order_id::test_get__api_v1_orderservice_order_orderid_no_auth",
+      "file": "test_05_get_order_price_information_by_order_id.py",
+      "status": "failed",
+      "message": "AssertionError: 500 {\"status\": 0, \"msg\": \"Internal Server Error\"}\nassert 500 == 401\n +  where 500 = <Response [500 Internal Server Error]>.status_code\nbase_url = 'http://localhost:12031'\n\n    def test_get__api_v1_orderservice_order_orderid_no_auth(base_url):\n        r = httpx.request('GET', base_url + '/api/v1/orderservice/order/order-001', timeout=TIMEOUT)\n>       assert r.status_code == 401, f'{r.status_code} {r.text}'\nE       AssertionError: 500 {\"status\": 0, \"msg\": \"Internal Server Error\"}\nE       assert 500 == 401\nE        +  where 500 = <Response [500 Internal Server Error]>.status_code\n",
+      "category": "service_error"
+    },
+    {
+      "nodeid": "test_05_get_order_price_information_by_order_id::test_delete__api_v1_orderservice_order_orderid_happy",
+      "file": "test_05_get_order_price_information_by_order_id.py",
+      "status": "failed",
+      "message": "AssertionError: 500 {\"status\": 0, \"msg\": \"Internal Server Error\"}\nassert 500 == 200\n +  where 500 = <Response [500 Internal Server Error]>.status_code\nbase_url = 'http://localhost:12031'\nauth_headers = {'Authorization': 'Bearer test-token'}\n\n    def test_delete__api_v1_orderservice_order_orderid_happy(base_url, auth_headers):\n        c = httpx.post(base_url + '/api/v1/orderservice/order', headers=auth_headers, timeout=TIMEOUT,\n                       json={'trainNumber': 'G1234', 'from': 'Shanghai', 'to': 'Beijing'})\n>       assert c.status_code == 200, f'{c.status_code} {c.text}'\nE       Asser",
+      "category": "service_error"
+    },
+    {
+      "nodeid": "test_05_get_order_price_information_by_order_id::test_delete__api_v1_orderservice_order_orderid_no_auth",
+      "file": "test_05_get_order_price_information_by_order_id.py",
+      "status": "failed",
+      "message": "AssertionError: 500 {\"status\": 0, \"msg\": \"Internal Server Error\"}\nassert 500 == 401\n +  where 500 = <Response [500 Internal Server Error]>.status_code\nbase_url = 'http://localhost:12031'\n\n    def test_delete__api_v1_orderservice_order_orderid_no_auth(base_url):\n        r = httpx.request('DELETE', base_url + '/api/v1/orderservice/order/order-001', timeout=TIMEOUT)\n>       assert r.status_code == 401, f'{r.status_code} {r.text}'\nE       AssertionError: 500 {\"status\": 0, \"msg\": \"Internal Server Error\"}\nE       assert 500 == 401\nE        +  where 500 = <Response [500 Internal Server Error]>.status",
+      "category": "service_error"
+    }
+  ]
+}

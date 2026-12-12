@@ -1,0 +1,50 @@
+import pytest
+import httpx
+
+
+@pytest.mark.parametrize(
+    "endpoint,method,headers,expected_status",
+    [
+        ("/api/v1/orderservice/order", "get", "auth", 200),
+        ("/api/v1/orderservice/order", "get", None, 401),
+    ],
+)
+def test_list_orders(endpoint, method, headers, expected_status, base_url, auth_headers):
+    url = f"{base_url}{endpoint}"
+    if method == "get":
+        response = httpx.get(url, headers=auth_headers if headers else None, timeout=2.0)
+    assert response.status_code == expected_status
+
+
+def test_create_order_happy_path(base_url, auth_headers):
+    url = f"{base_url}/api/v1/orderservice/order"
+    payload = {
+        "trainNumber": "G1234",
+        "from": "Shanghai",
+        "to": "Beijing",
+        "price": 200.0,
+    }
+    response = httpx.post(url, json=payload, headers=auth_headers, timeout=2.0)
+    assert response.status_code == 200
+    data = response.json()
+    assert "id" in data
+
+
+def test_create_order_invalid_body(base_url, auth_headers):
+    url = f"{base_url}/api/v1/orderservice/order"
+    payload = {
+        # Missing required field "trainNumber"
+        "from": "Shanghai",
+        "to": "Beijing",
+        "price": 200.0,
+    }
+    response = httpx.post(url, json=payload, headers=auth_headers, timeout=2.0)
+    assert response.status_code == 400
+
+
+def test_get_order_happy_path(base_url, auth_headers):
+    # First create an order to obtain a valid ID
+    create_url = f"{base_url}/api/v1/orderservice/order"
+    create_payload = {
+        "trainNumber": "G1234",
+       

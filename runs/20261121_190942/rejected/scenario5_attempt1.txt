@@ -1,0 +1,44 @@
+import pytest
+import httpx
+
+
+@pytest.fixture
+def client(base_url, auth_headers):
+    return httpx.Client(base_url=base_url, headers=auth_headers)
+
+
+def _create_order(client):
+    # Create an order to obtain a valid orderId.
+    # The exact payload is not specified; we use a minimal example.
+    response = client.post(
+        "/api/v1/orderservice/order",
+        json={"items": []},
+        timeout=2.0,
+    )
+    # Assume the creation succeeds and returns the order id in the JSON body.
+    assert response.status_code == 200
+    return response.json()["id"]
+
+
+def test_get_order_price_happy_path(client):
+    order_id = _create_order(client)
+    response = client.get(
+        f"/api/v1/orderservice/order/price/{order_id}",
+        timeout=2.0,
+    )
+    assert response.status_code == 200
+    # The response body should contain price information; we just check it's JSON.
+    assert isinstance(response.json(), dict)
+
+
+def test_get_order_price_not_found(client):
+    response = client.get(
+        "/api/v1/orderservice/order/price/nonexistent-order",
+        timeout=2.0,
+    )
+    assert response.status_code == 404
+
+
+def test_get_order_happy_path(client):
+    order_id = _create_order(client)
+    response = client.get(

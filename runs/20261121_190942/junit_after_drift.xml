@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="17" skipped="0" tests="17" time="35.177" timestamp="2026-11-21T19:12:19.094623+02:00" hostname="HPZBook-22"><testcase classname="test_01_create_a_new_train_order_and_verify_it_i" name="test_create_order[payload0-200]" time="2.094"><failure message="assert 401 == 200&#10; +  where 401 = &lt;Response [401 Unauthorized]&gt;.status_code">base_url = 'http://localhost:12031'
+auth_headers = {'Authorization': 'Bearer test-token'}
+payload = {'trainNumber': 'G1234', 'from': 'Shanghai', 'to': 'Beijing', 'price': 200.0}
+expected_status = 200
+
+    @pytest.mark.parametrize(
+        "payload,expected_status",
+        [
+            (
+                {
+                    "trainNumber": "G1234",
+                    "from": "Shanghai",
+                    "to": "Beijing",
+                    "price": 200.0,
+                },
+                200,
+            ),
+            (
+                {
+                    # Missing required field 'trainNumber'
+                    "from": "Shanghai",
+                    "to": "Beijing",
+                    "price": 200.0,
+                },
+                400,
+            ),
+        ],
+    )
+    def test_create_order(base_url, auth_headers, payload, expected_status):
+        with httpx.Client(base_url=base_url) as client:
+            response = client.post(
+                "/api/v1/orderservice/order",
+                headers=auth_headers,
+                json=payload,
+                timeout=2.0,
+            )
+&gt;       assert response.status_code == expected_status
+E       assert 401 == 200
+E        +  where 401 = &lt;Response [401 Unauthorized]&gt;.status_code
+
+generated_tests\test_01_create_a_new_train_order_and_verify_it_i.py:36: AssertionError</failure></testcase><testcase classname="test_01_create_a_new_train_order_and_verify_it_i" name="test_create_order[payload1-400]" time="2.035"><failure message="assert 401 == 400&#10; +  where 401 = &lt;Response [401 Unauthorized]&gt;.status_code">base_url = 'http://localhost:12031'
+auth_headers = {'Authorization': 'Bearer test-token'}
+payload = {'from': 'Shanghai', 'to': 'Beijing', 'price': 200.0}
+expected_status = 400
+
+    @pytest.mark.parametrize(
+        "payload,expected_status",
+        [
+            (
+                {
+                    "trainNumber": "G1234",
+                    "from": "Shanghai",
+                    "to": "Beijing",
+                    "price": 200.0,
+                },
+                200,
+            ),
+            (
+                {
+                    # Missing required field 'trainNumber'
+                    "from": "Shanghai",
+                    "to": "Beijing",
+                    "price": 200.0,
+                },
+                400,
+            ),
+        ],
+    )
+    def test_create_order(base_url, auth_headers, payload, expected_status):
+        with httpx.Client(base_url=base_url) as client:
+            response = client.post(
+                "/api/v1/orderservice/order",
+                headers=auth_headers,
+                json=payload,
+                timeout=2.0,
+            )
+&gt;       assert response.status_code == expected_status
+E       assert 401 == 400
+E        +  where 401 = &lt;Response [401 Unauthorized]&gt;.status_code
+
+generated_tests\test_01_create_a_new_train_order_and_verify_it_i.py:36: AssertionError</failure></testcase><testcase classname="test_01_create_a_new_train_order_and_verify_it_i" name="test_list_orders_success" time="2.031"><failure message="assert 401 == 200&#10; +  where 401 = &lt;Response [401 Unauthorized]&gt;.status_code">base_url = 'http://localhost:12031'
+auth_headers = {'Authorization': 'Bearer test-token'}
+
+    def test_list_orders_success(base_url, auth_headers):
+        with httpx.Client(base_url=base_url) as client:
+            response = client.get(
+                "/api/v1/orderservice/order",
+                headers=auth_headers,
+                timeout=2.0,
+            )
+&gt;       assert response.status_code == 200
+E       assert 401 == 200
+E        +  where 401 = &lt;Response [401 Unauthorized]&gt;.status_code
+
+generated_tests\test_01_create_a_new_train_order_and_verify_it_i.py:48: AssertionError</failure></testcase><testcase classname="test_01_create_a_new_train_order_and_verify_it_i" name="test_get_order_success" time="2.031"><failure message="assert 401 == 200&#10; +  where 401 = &lt;Response [401 Unauthorized]&gt;.status_code">base_url = 'http://localhost:12031'
+auth_headers = {'Authorization': 'Bearer test-token'}
+
+    def test_get_order_success(base_url, auth_headers):
+        # First create an order to obtain a valid ID
+        with httpx.Client(base_url=base_url) as client:
+            create_resp = client.post(
+                "/api/v1/orderservice/order",
+                headers=auth_headers,
+                json={
+                    "trainNumber": "G5678",
+                    "from": "Guangzhou",
+                    "to": "Shenzhen",
+                    "price": 150.0,
+                },
+                timeout=2.0,
+            )
+&gt;       assert create_resp.status_code == 200
+E       assert 401 == 200
+E        +  where 401 = &lt;Response [401 Unauthorized]&gt;.status_code
+
+generated_tests\test_01_create_a_new_train_order_and_verify_it_i.py:66: AssertionError</failure></testcase><testcase classname="test_01_create_a_new_train_order_and_verify_it_i" name="test_get_order_not_found" time="2.043"><failure message="assert 401 == 404&#10; +  where 401 = &lt;Response [401 Unauthorized]&gt;.status_code">base_url = 'http://localhost:12031'
+auth_headers = {'Authorization': 'Bearer test-token'}
+
+    def test_get_order_not_found(base_url, auth_headers):
+        fake_id = "nonexistent-order-999"
+        with httpx.Client(base_url=base_url) as client:
+            response = client.get(
+                f"/api/v1/orderservice/order/{fake_id}",
+                headers=auth_headers,
+                timeout=2.0,
+            )
+&gt;       assert response.status_code == 404
+E       assert 401 == 404
+E        +  where 401 = &lt;Response [401 Unauthorized]&gt;.status_code
+
+generated_tests\test_01_create_a_new_train_order_and_verify_it_i.py:88: AssertionError</failure></testcase><testcase classname="test_03_get_an_order_by_its_id" name="test_get_order_happy" time="2.041"><failure message="assert 401 == 200&#10; +  where 401 = &lt;Response [401 Unauthorized]&gt;.status_code">client = &lt;httpx.Client object at 0x000002B3E67B33A0&gt;
+auth_headers = {'Authorization': 'Bearer test-token'}
+
+    def test_get_order_happy(client, auth_headers):
+&gt;       order_id = create_order(client, auth_headers)
+
+generated_tests\test_03_get_an_order_by_its_id.py:23: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = &lt;httpx.Client object at 0x000002B3E67B33A0&gt;
+auth_headers = {'Authorization': 'Bearer test-token'}
+
+    def create_order(client, auth_headers):
+        payload = {"product": "test-product", "quantity": 1}
+        response = client.post(
+            "/api/v1/orderservice/order",
+            json=payload,
+            headers=auth_headers,
+            timeout=2.0,
+        )
+&gt;       assert response.status_code == 200
+E       assert 401 == 200
+E        +  where 401 = &lt;Response [401 Unauthorized]&gt;.status_code
+
+generated_tests\test_03_get_an_order_by_its_id.py:18: AssertionError</failure></testcase><testcase classname="test_03_get_an_order_by_its_id" name="test_get_order_not_found" time="2.038"><failure message="assert 401 == 404&#10; +  where 401 = &lt;Response [401 Unauthorized]&gt;.status_code">client = &lt;httpx.Client object at 0x000002B3E6792140&gt;
+auth_headers = {'Authorization': 'Bearer test-token'}
+
+    def test_get_order_not_found(client, auth_headers):
+        response = client.get(
+            "/api/v1/orderservice/order/nonexistent-order",
+            headers=auth_headers,
+            timeout=2.0,
+        )
+&gt;       assert response.status_code == 404
+E       assert 401 == 404
+E        +  where 401 = &lt;Response [401 Unauthorized]&gt;.status_code
+
+generated_tests\test_03_get_an_order_by_its_id.py:38: AssertionError</failure></testcase><testcase classname="test_03_get_an_order_by_its_id" name="test_delete_order_happy" time="2.036"><failure message="assert 401 == 200&#10; +  where 401 = &lt;Response [401 Unauthorized]&gt;.status_code">client = &lt;httpx.Client object at 0x000002B3E67BB670&gt;
+auth_headers = {'Authorization': 'Bearer test-token'}
+
+    def test_delete_order_happy(client, auth_headers):
+&gt;       order_id = create_order(client, auth_headers)
+
+generated_tests\test_03_get_an_order_by_its_id.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = &lt;httpx.Client object at 0x000002B3E67BB670&gt;
+auth_headers = {'Authorization': 'Bearer test-token'}
+
+    def create_order(client, auth_headers):
+        payload = {"product": "test-product", "quantity": 1}
+        response = client.post(
+            "/api/v1/orderservice/order",
+            json=payload,
+            headers=auth_headers,
+            timeout=2.0,
+        )
+&gt;       assert response.status_code == 200
+E       assert 401 == 200
+E        +  where 401 = &lt;Response [401 Unauthorized]&gt;.status_code
+
+generated_tests\test_03_get_an_order_by_its_id.py:18: AssertionError</failure></testcase><testcase classname="test_03_get_an_order_by_its_id" name="test_delete_order_not_found" time="2.045"><failure message="assert 401 == 404&#10; +  where 401 = &lt;Response [401 Unauthorized]&gt;.status_code">client = &lt;httpx.Client object at 0x000002B3E6792F50&gt;
+auth_headers = {'Authorization': 'Bearer test-token'}
+
+    def test_delete_order_not_found(client, auth_headers):
+        response = client.delete(
+            "/api/v1/orderservice/order/nonexistent-order",
+            headers=auth_headers,
+            timeout=2.0,
+        )
+&gt;       assert response.status_code == 404
+E       assert 401 == 404
+E        +  where 401 = &lt;Response [401 Unauthorized]&gt;.status_code
+
+generated_tests\test_03_get_an_order_by_its_id.py:57: AssertionError</failure></testcase><testcase classname="test_03_get_an_order_by_its_id" name="test_get_order_price_happy" time="2.051"><failure message="assert 401 == 200&#10; +  where 401 = &lt;Response [401 Unauthorized]&gt;.status_code">client = &lt;httpx.Client object at 0x000002B3E67B86A0&gt;
+auth_headers = {'Authorization': 'Bearer test-token'}
+
+    def test_get_order_price_happy(client, auth_headers):
+&gt;       order_id = create_order(client, auth_headers)
+
+generated_tests\test_03_get_an_order_by_its_id.py:61: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = &lt;httpx.Client object at 0x000002B3E67B86A0&gt;
+auth_headers = {'Authorization': 'Bearer test-token'}
+
+    def create_order(client, auth_headers):
+        payload = {"product": "test-product", "quantity": 1}
+        response = client.post(
+            "/api/v1/orderservice/order",
+            json=payload,
+            headers=auth_headers,
+            timeout=2.0,
+        )
+&gt;       assert response.status_code == 200
+E       assert 401 == 200
+E        +  where 401 = &lt;Response [401 Unauthorized]&gt;.status_code
+
+generated_tests\test_03_get_an_order_by_its_id.py:18: AssertionError</failure></testcase><testcase classname="test_03_get_an_order_by_its_id" name="test_get_order_price_not_found" time="2.042"><failure message="assert 401 == 404&#10; +  where 401 = &lt;Response [401 Unauthorized]&gt;.status_code">client = &lt;httpx.Client object at 0x000002B3E67D3A60&gt;
+auth_headers = {'Authorization': 'Bearer test-token'}
+
+    def test_get_order_price_not_found(client, auth_headers):
+        response = client.get(
+            "/api/v1/orderservice/order/price/nonexistent-order",
+            headers=auth_headers,
+            timeout=2.0,
+        )
+&gt;       assert response.status_code == 404
+E       assert 401 == 404
+E        +  where 401 = &lt;Response [401 Unauthorized]&gt;.status_code
+
+generated_tests\test_03_get_an_order_by_its_id.py:76: AssertionError</failure></testcase><testcase classname="test_04_delete_an_order_by_id_and_confirm_remova" name="test_delete_order_happy_path" time="2.039"><failure message="assert 401 == 200&#10; +  where 401 = &lt;Response [401 Unauthorized]&gt;.status_code">client = &lt;httpx.Client object at 0x000002B3E66E1A20&gt;
+
+    def test_delete_order_happy_path(client):
+        # Create an order first
+        create_resp = client.post("/api/v1/orderservice/order", json={"productId": "prod-001", "quantity": 1})
+&gt;       assert create_resp.status_code == 200
+E       assert 401 == 200
+E        +  where 401 = &lt;Response [401 Unauthorized]&gt;.status_code
+
+generated_tests\test_04_delete_an_order_by_id_and_confirm_remova.py:12: AssertionError</failure></testcase><testcase classname="test_04_delete_an_order_by_id_and_confirm_remova" name="test_delete_order_not_found" time="2.031"><failure message="assert 401 == 404&#10; +  where 401 = &lt;Response [401 Unauthorized]&gt;.status_code">client = &lt;httpx.Client object at 0x000002B3E66E0880&gt;
+
+    def test_delete_order_not_found(client):
+        # Attempt to delete a non-existent order
+        delete_resp = client.delete("/api/v1/orderservice/order/nonexistent-123")
+&gt;       assert delete_resp.status_code == 404
+E       assert 401 == 404
+E        +  where 401 = &lt;Response [401 Unauthorized]&gt;.status_code
+
+generated_tests\test_04_delete_an_order_by_id_and_confirm_remova.py:22: AssertionError</failure></testcase><testcase classname="test_04_delete_an_order_by_id_and_confirm_remova" name="test_get_order_happy_path" time="2.028"><failure message="assert 401 == 200&#10; +  where 401 = &lt;Response [401 Unauthorized]&gt;.status_code">client = &lt;httpx.Client object at 0x000002B3E6772890&gt;
+
+    def test_get_order_happy_path(client):
+        # Create an order first
+        create_resp = client.post("/api/v1/orderservice/order", json={"productId": "prod-001", "quantity": 1})
+&gt;       assert create_resp.status_code == 200
+E       assert 401 == 200
+E        +  where 401 = &lt;Response [401 Unauthorized]&gt;.status_code
+
+generated_tests\test_04_delete_an_order_by_id_and_confirm_remova.py:27: AssertionError</failure></testcase><testcase classname="test_04_delete_an_order_by_id_and_confirm_remova" name="test_get_order_not_found" time="2.035"><failure message="assert 401 == 404&#10; +  where 401 = &lt;Response [401 Unauthorized]&gt;.status_code">client = &lt;httpx.Client object at 0x000002B3E67931C0&gt;
+
+    def test_get_order_not_found(client):
+        # Attempt to retrieve a non-existent order
+        get_resp = client.get("/api/v1/orderservice/order/nonexistent-123")
+&gt;       assert get_resp.status_code == 404
+E       assert 401 == 404
+E        +  where 401 = &lt;Response [401 Unauthorized]&gt;.status_code
+
+generated_tests\test_04_delete_an_order_by_id_and_confirm_remova.py:37: AssertionError</failure></testcase><testcase classname="test_04_delete_an_order_by_id_and_confirm_remova" name="test_get_order_price_happy_path" time="2.038"><failure message="assert 401 == 200&#10; +  where 401 = &lt;Response [401 Unauthorized]&gt;.status_code">client = &lt;httpx.Client object at 0x000002B3E62CB670&gt;
+
+    def test_get_order_price_happy_path(client):
+        # Create an order first
+        create_resp = client.post("/api/v1/orderservice/order", json={"productId": "prod-001", "quantity": 1})
+&gt;       assert create_resp.status_code == 200
+E       assert 401 == 200
+E        +  where 401 = &lt;Response [401 Unauthorized]&gt;.status_code
+
+generated_tests\test_04_delete_an_order_by_id_and_confirm_remova.py:42: AssertionError</failure></testcase><testcase classname="test_04_delete_an_order_by_id_and_confirm_remova" name="test_get_order_price_not_found" time="2.039"><failure message="assert 401 == 404&#10; +  where 401 = &lt;Response [401 Unauthorized]&gt;.status_code">client = &lt;httpx.Client object at 0x000002B3E67BA6E0&gt;
+
+    def test_get_order_price_not_found(client):
+        # Attempt to retrieve price for a non-existent order
+        price_resp = client.get("/api/v1/orderservice/order/price/nonexistent-123")
+&gt;       assert price_resp.status_code == 404
+E       assert 401 == 404
+E        +  where 401 = &lt;Response [401 Unauthorized]&gt;.status_code
+
+generated_tests\test_04_delete_an_order_by_id_and_confirm_remova.py:52: AssertionError</failure></testcase></testsuite></testsuites>

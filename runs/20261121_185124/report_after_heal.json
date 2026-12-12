@@ -1,0 +1,233 @@
+{
+  "label": "after_heal",
+  "total": 32,
+  "passed": 32,
+  "failed": 0,
+  "pass_rate": 1.0,
+  "cases": [
+    {
+      "nodeid": "test_01_create_a_new_train_order_and_verify_it_i::test_post__api_v1_orderservice_order_happy",
+      "file": "test_01_create_a_new_train_order_and_verify_it_i.py",
+      "status": "passed",
+      "message": "\n",
+      "category": "passed"
+    },
+    {
+      "nodeid": "test_01_create_a_new_train_order_and_verify_it_i::test_post__api_v1_orderservice_order_missing_fields",
+      "file": "test_01_create_a_new_train_order_and_verify_it_i.py",
+      "status": "passed",
+      "message": "\n",
+      "category": "passed"
+    },
+    {
+      "nodeid": "test_01_create_a_new_train_order_and_verify_it_i::test_post__api_v1_orderservice_order_no_auth",
+      "file": "test_01_create_a_new_train_order_and_verify_it_i.py",
+      "status": "passed",
+      "message": "\n",
+      "category": "passed"
+    },
+    {
+      "nodeid": "test_01_create_a_new_train_order_and_verify_it_i::test_get__api_v1_orderservice_order_happy",
+      "file": "test_01_create_a_new_train_order_and_verify_it_i.py",
+      "status": "passed",
+      "message": "\n",
+      "category": "passed"
+    },
+    {
+      "nodeid": "test_01_create_a_new_train_order_and_verify_it_i::test_get__api_v1_orderservice_order_no_auth",
+      "file": "test_01_create_a_new_train_order_and_verify_it_i.py",
+      "status": "passed",
+      "message": "\n",
+      "category": "passed"
+    },
+    {
+      "nodeid": "test_01_create_a_new_train_order_and_verify_it_i::test_get__api_v1_orderservice_order_orderid_happy",
+      "file": "test_01_create_a_new_train_order_and_verify_it_i.py",
+      "status": "passed",
+      "message": "\n",
+      "category": "passed"
+    },
+    {
+      "nodeid": "test_01_create_a_new_train_order_and_verify_it_i::test_get__api_v1_orderservice_order_orderid_no_auth",
+      "file": "test_01_create_a_new_train_order_and_verify_it_i.py",
+      "status": "passed",
+      "message": "\n",
+      "category": "passed"
+    },
+    {
+      "nodeid": "test_02_list_all_existing_orders::test_get__api_v1_orderservice_order_happy",
+      "file": "test_02_list_all_existing_orders.py",
+      "status": "passed",
+      "message": "\n",
+      "category": "passed"
+    },
+    {
+      "nodeid": "test_02_list_all_existing_orders::test_get__api_v1_orderservice_order_no_auth",
+      "file": "test_02_list_all_existing_orders.py",
+      "status": "passed",
+      "message": "\n",
+      "category": "passed"
+    },
+    {
+      "nodeid": "test_02_list_all_existing_orders::test_post__api_v1_orderservice_order_happy",
+      "file": "test_02_list_all_existing_orders.py",
+      "status": "passed",
+      "message": "\n",
+      "category": "passed"
+    },
+    {
+      "nodeid": "test_02_list_all_existing_orders::test_post__api_v1_orderservice_order_missing_fields",
+      "file": "test_02_list_all_existing_orders.py",
+      "status": "passed",
+      "message": "\n",
+      "category": "passed"
+    },
+    {
+      "nodeid": "test_02_list_all_existing_orders::test_post__api_v1_orderservice_order_no_auth",
+      "file": "test_02_list_all_existing_orders.py",
+      "status": "passed",
+      "message": "\n",
+      "category": "passed"
+    },
+    {
+      "nodeid": "test_02_list_all_existing_orders::test_get__api_v1_orderservice_order_orderid_happy",
+      "file": "test_02_list_all_existing_orders.py",
+      "status": "passed",
+      "message": "\n",
+      "category": "passed"
+    },
+    {
+      "nodeid": "test_02_list_all_existing_orders::test_get__api_v1_orderservice_order_orderid_no_auth",
+      "file": "test_02_list_all_existing_orders.py",
+      "status": "passed",
+      "message": "\n",
+      "category": "passed"
+    },
+    {
+      "nodeid": "test_03_get_an_order_by_its_id::test_get__api_v1_orderservice_order_orderid_happy",
+      "file": "test_03_get_an_order_by_its_id.py",
+      "status": "passed",
+      "message": "\n",
+      "category": "passed"
+    },
+    {
+      "nodeid": "test_03_get_an_order_by_its_id::test_get__api_v1_orderservice_order_orderid_no_auth",
+      "file": "test_03_get_an_order_by_its_id.py",
+      "status": "passed",
+      "message": "\n",
+      "category": "passed"
+    },
+    {
+      "nodeid": "test_03_get_an_order_by_its_id::test_delete__api_v1_orderservice_order_orderid_happy",
+      "file": "test_03_get_an_order_by_its_id.py",
+      "status": "passed",
+      "message": "\n",
+      "category": "passed"
+    },
+    {
+      "nodeid": "test_03_get_an_order_by_its_id::test_delete__api_v1_orderservice_order_orderid_no_auth",
+      "file": "test_03_get_an_order_by_its_id.py",
+      "status": "passed",
+      "message": "\n",
+      "category": "passed"
+    },
+    {
+      "nodeid": "test_03_get_an_order_by_its_id::test_get__api_v1_orderservice_order_price_orderid_happy",
+      "file": "test_03_get_an_order_by_its_id.py",
+      "status": "passed",
+      "message": "\n",
+      "category": "passed"
+    },
+    {
+      "nodeid": "test_03_get_an_order_by_its_id::test_get__api_v1_orderservice_order_price_orderid_no_auth",
+      "file": "test_03_get_an_order_by_its_id.py",
+      "status": "passed",
+      "message": "\n",
+      "category": "passed"
+    },
+    {
+      "nodeid": "test_04_delete_an_order_by_id_and_confirm_remova::test_delete__api_v1_orderservice_order_orderid_happy",
+      "file": "test_04_delete_an_order_by_id_and_confirm_remova.py",
+      "status": "passed",
+      "message": "\n",
+      "category": "passed"
+    },
+    {
+      "nodeid": "test_04_delete_an_order_by_id_and_confirm_remova::test_delete__api_v1_orderservice_order_orderid_no_auth",
+      "file": "test_04_delete_an_order_by_id_and_confirm_remova.py",
+      "status": "passed",
+      "message": "\n",
+      "category": "passed"
+    },
+    {
+      "nodeid": "test_04_delete_an_order_by_id_and_confirm_remova::test_get__api_v1_orderservice_order_orderid_happy",
+      "file": "test_04_delete_an_order_by_id_and_confirm_remova.py",
+      "status": "passed",
+      "message": "\n",
+      "category": "passed"
+    },
+    {
+      "nodeid": "test_04_delete_an_order_by_id_and_confirm_remova::test_get__api_v1_orderservice_order_orderid_no_auth",
+      "file": "test_04_delete_an_order_by_id_and_confirm_remova.py",
+      "status": "passed",
+      "message": "\n",
+      "category": "passed"
+    },
+    {
+      "nodeid": "test_04_delete_an_order_by_id_and_confirm_remova::test_get__api_v1_orderservice_order_price_orderid_happy",
+      "file": "test_04_delete_an_order_by_id_and_confirm_remova.py",
+      "status": "passed",
+      "message": "\n",
+      "category": "passed"
+    },
+    {
+      "nodeid": "test_04_delete_an_order_by_id_and_confirm_remova::test_get__api_v1_orderservice_order_price_orderid_no_auth",
+      "file": "test_04_delete_an_order_by_id_and_confirm_remova.py",
+      "status": "passed",
+      "message": "\n",
+      "category": "passed"
+    },
+    {
+      "nodeid": "test_05_get_order_price_information_by_order_id::test_get__api_v1_orderservice_order_price_orderid_happy",
+      "file": "test_05_get_order_price_information_by_order_id.py",
+      "status": "passed",
+      "message": "\n",
+      "category": "passed"
+    },
+    {
+      "nodeid": "test_05_get_order_price_information_by_order_id::test_get__api_v1_orderservice_order_price_orderid_no_auth",
+      "file": "test_05_get_order_price_information_by_order_id.py",
+      "status": "passed",
+      "message": "\n",
+      "category": "passed"
+    },
+    {
+      "nodeid": "test_05_get_order_price_information_by_order_id::test_get__api_v1_orderservice_order_orderid_happy",
+      "file": "test_05_get_order_price_information_by_order_id.py",
+      "status": "passed",
+      "message": "\n",
+      "category": "passed"
+    },
+    {
+      "nodeid": "test_05_get_order_price_information_by_order_id::test_get__api_v1_orderservice_order_orderid_no_auth",
+      "file": "test_05_get_order_price_information_by_order_id.py",
+      "status": "passed",
+      "message": "\n",
+      "category": "passed"
+    },
+    {
+      "nodeid": "test_05_get_order_price_information_by_order_id::test_delete__api_v1_orderservice_order_orderid_happy",
+      "file": "test_05_get_order_price_information_by_order_id.py",
+      "status": "passed",
+      "message": "\n",
+      "category": "passed"
+    },
+    {
+      "nodeid": "test_05_get_order_price_information_by_order_id::test_delete__api_v1_orderservice_order_orderid_no_auth",
+      "file": "test_05_get_order_price_information_by_order_id.py",
+      "status": "passed",
+      "message": "\n",
+      "category": "passed"
+    }
+  ]
+}
